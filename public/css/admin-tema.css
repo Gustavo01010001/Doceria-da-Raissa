@@ -6,7 +6,7 @@
     --text-main: #0f172a;
     --text-muted: #55637a;
     --border-color: #e2e8f0;
-    --brand-color: #ec4899;
+    --brand-color: #8b5cf6;
     --danger-bg: #fef2f2;
     --danger-text: #b91c1c;
     --danger-hover: #fee2e2;
@@ -16,8 +16,8 @@
     --btn-bg: #0f172a;
     --btn-bg-hover: #334155;
     --btn-texto: #ffffff;
-    --rosa-suave: #fdf2f8;
-    --rosa-texto: #be185d;
+    --rosa-suave: #f5f0ff;
+    --rosa-texto: #6d28d9;
     --verde-bg: #dcfce7;
     --verde-texto: #15803d;
     color-scheme: light;
@@ -30,7 +30,7 @@
         --text-main: #f1f5f9;
         --text-muted: #94a3b8;
         --border-color: #334155;
-        --brand-color: #f472b6;
+        --brand-color: #b794f6;
         --danger-bg: #3b1d24;
         --danger-text: #f87171;
         --danger-hover: #4c1d26;
@@ -40,8 +40,8 @@
         --btn-bg: #f1f5f9;
         --btn-bg-hover: #cbd5e1;
         --btn-texto: #0f172a;
-        --rosa-suave: #3b1f33;
-        --rosa-texto: #f9a8d4;
+        --rosa-suave: #2e2347;
+        --rosa-texto: #c4b5fd;
         --verde-bg: #14361f;
         --verde-texto: #86efac;
         color-scheme: dark;
@@ -54,7 +54,7 @@
     --text-main: #f1f5f9;
     --text-muted: #94a3b8;
     --border-color: #334155;
-    --brand-color: #f472b6;
+    --brand-color: #b794f6;
     --danger-bg: #3b1d24;
     --danger-text: #f87171;
     --danger-hover: #4c1d26;
@@ -64,8 +64,8 @@
     --btn-bg: #f1f5f9;
     --btn-bg-hover: #cbd5e1;
     --btn-texto: #0f172a;
-    --rosa-suave: #3b1f33;
-    --rosa-texto: #f9a8d4;
+    --rosa-suave: #2e2347;
+    --rosa-texto: #c4b5fd;
     --verde-bg: #14361f;
     --verde-texto: #86efac;
     color-scheme: dark;
@@ -175,7 +175,7 @@ input[type="text"], textarea { background-color: var(--card-bg); }
 .abas-painel a.ativa { color: var(--text-main); border-bottom-color: var(--brand-color); font-weight: 600; }
 
 .contador-pedidos {
-    background: #be185d;
+    background: #6d28d9;
     color: #ffffff;
     border-radius: 999px;
     font-size: 11px;

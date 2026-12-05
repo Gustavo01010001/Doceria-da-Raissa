@@ -70,7 +70,13 @@ npm run dev            # mesmo, com nodemon (reinicia sozinho)
 - Encomenda: data entre hoje + antecedência (2 dias) e 1 ano. O campo avisa na hora se o dia já passou.
 - Preço aceita "15", "15,50", "15.50" e "1.234,56". Recusa zero e letra.
 - Limites de texto: nome do doce 80, descrição 500; pedido: nome 80, endereço 300, observações 500.
-- Visual: rosa dos botões `--cor-botao: #d81b60` (contraste 4,96), verde do WhatsApp `#15803d`.
+- Visual (logo da Raissa, dez/2026): **roxo** nos botões `--cor-botao: #7a45c8` (claro) e `#c4a1f5`
+  (escuro), topo rosa-lilás `#f9d9f0`, verde do WhatsApp `#15803d`. Painel: detalhes roxos `#8b5cf6`.
+  A logo (cupcake roxo com cereja de coração) é o SVG `partials/logo-cupcake.ejs`: usado no topo da
+  vitrine, na intro e nos ícones do app (`npm run icones-app`). Nome em Sacramento, textos em Nunito.
+  Frase da logo ("Doces feitos com amor") vem do `LOJA_LEMA` do `.env`. A intro (estilo Xbox)
+  desenha o cupcake traço a traço, a cereja cai e o nome é escrito com uma "caneta" brilhando.
+  Todas as cores passaram no contraste 4,5 (claro e escuro).
 - Desempenho: ícones locais (antes ~670 KB do unpkg), miniaturas de 600px na vitrine, carrinho e painel,
   modo leve automático em aparelho fraco (até 2 GB de memória), sem animações com "reduzir movimento".
 - `nodemon` fixo em 3.1.11 (correção de segurança).
@@ -101,7 +107,8 @@ npm run dev            # mesmo, com nodemon (reinicia sozinho)
   bloqueiam as máquinas grátis nesta conta), Standard_B2ats_v2, Ubuntu 24.04, IP `68.211.122.223`,
   `ssh -i ~/.ssh/doceria azureuser@68.211.122.223`. O `instalar.sh` cria swap de 1 GB.
   **No ar desde 12/11/2026 em https://doceriarubio.duckdns.org** (nome "Doceria Rubio", Instagram
-  @raissa_rubio). Banco e fotos do PC foram levados pro servidor: **a partir daí os dados de verdade
+  da loja @doceriarubio, no `LOJA_INSTAGRAM` do `.env` do servidor; @raissa_rubio é o pessoal dela,
+  não usar). Banco e fotos do PC foram levados pro servidor: **a partir daí os dados de verdade
   ficam no servidor**; o `doceria.sqlite` do PC virou cópia antiga. Backup diário às 3h no servidor.
   Senha da chef e token do DuckDNS apareceram em prints na conversa: recomendado trocar os dois.
   **Trocar/recuperar a senha da chef:** `ssh -t doceria "bash doceria/deploy/trocar-senha.sh"` (o atalho

@@ -4,6 +4,8 @@ module.exports = {
     nome: process.env.LOJA_NOME || 'Doceria da Chef',
     // Nome embaixo do ícone do app no celular (cabe uns 12 letras). Vazio = usa o nome da loja.
     nomeCurto: process.env.LOJA_NOME_CURTO || process.env.LOJA_NOME || 'Doceria da Chef',
+    // Frase curtinha da logo, embaixo do nome (ex: "Doces feitos com amor"). Vazio = não mostra.
+    lema: process.env.LOJA_LEMA || '',
     slogan: process.env.LOJA_SLOGAN || 'Doces feitos com carinho. Faça seu pedido online!',
     // Só números, com DDI + DDD (ex: 5518999999999)
     whatsapp: process.env.LOJA_WHATSAPP || '5518996469830',

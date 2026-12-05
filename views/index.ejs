@@ -5,13 +5,14 @@
     <%- include('partials/head', { titulo: loja.nome + ' - Faça seu pedido', imagemPrevia: produtoComFoto && produtoComFoto.imagem }) %>
 </head>
 <body>
-    <%- include('partials/intro', { chave: 'loja', subtitulo: 'Feito com carinho' }) %>
+    <%- include('partials/intro', { chave: 'loja', subtitulo: loja.lema || 'Feito com carinho' }) %>
     <%- include('partials/tema') %>
 
     <header class="topo">
         <%- include('partials/granulado') %>
-        <div class="topo-logo">🧁</div>
+        <div class="topo-logo"><%- include('partials/logo-cupcake') %></div>
         <h1><%= loja.nome %></h1>
+        <% if (loja.lema) { %><p class="topo-lema"><%= loja.lema %></p><% } %>
         <p><%= loja.slogan %></p>
 
         <div class="topo-links">

@@ -135,8 +135,8 @@ function fichaDoApp(tipo) {
         short_name: loja.nomeCurto,
         description: loja.slogan,
         start_url: '/',
-        background_color: '#fcf9f2',
-        theme_color: '#ffb6c1'
+        background_color: '#fcf8fd',
+        theme_color: '#f9d9f0'
     };
 }
 

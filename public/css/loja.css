@@ -1,28 +1,28 @@
 /* Estilo das páginas que os clientes veem (vitrine, carrinho, login) */
 
 :root {
-    --cor-primaria: #d81b60;
-    /* Fundo dos botões rosa (texto branco por cima): igual no claro e no escuro, pra dar leitura */
-    --cor-botao: #d81b60;
-    --cor-botao-hover: #c2185b;
-    --cor-primaria-escura: #c2185b;
-    --cor-secundaria: #ffb6c1;
-    --cor-rosa-claro: #ffe4ec;
-    --cor-fundo: #fcf9f2;
+    --cor-primaria: #7a45c8;
+    /* Fundo dos botões roxo, da logo (texto branco por cima): igual no claro e no escuro, pra dar leitura */
+    --cor-botao: #7a45c8;
+    --cor-botao-hover: #6a3cb0;
+    --cor-primaria-escura: #6a3cb0;
+    --cor-secundaria: #f9d9f0;
+    --cor-rosa-claro: #f6e8fb;
+    --cor-fundo: #fcf8fd;
     --cor-card: #ffffff;
-    --cor-texto: #3a2a2f;
-    --cor-texto-suave: #7a6a70;
-    --cor-borda: #f1e4e8;
+    --cor-texto: #3a2a45;
+    --cor-texto-suave: #6f6179;
+    --cor-borda: #eee3f4;
     --cor-whatsapp: #15803d;
     --cor-superficie: #ffffff;
     --cor-chip: rgba(255, 255, 255, 0.85);
-    --cor-campo-borda: #e6d6dc;
-    --cor-topo-texto: #6b4a55;
-    --cor-desabilitado: #d9cdd1;
+    --cor-campo-borda: #e0d3ea;
+    --cor-topo-texto: #5e4a6e;
+    --cor-desabilitado: #d6cde0;
     --cor-erro-fundo: #fdecef;
     --cor-erro-texto: #b4233c;
-    --cor-fundo-transparente: rgba(252, 249, 242, 0);
-    --sombra: 0 4px 14px rgba(150, 60, 90, 0.08);
+    --cor-fundo-transparente: rgba(252, 248, 253, 0);
+    --sombra: 0 4px 14px rgba(100, 60, 150, 0.08);
     --raio: 16px;
     /* Margem dos lados: 16px, ou mais quando o celular tem entalhe/câmera na lateral (deitado).
        Também afasta o conteúdo das bordas curvas das telas "infinitas" e curvas. */
@@ -33,8 +33,8 @@
     --ease-mola: cubic-bezier(0.34, 1.4, 0.64, 1);   /* passa um tiquinho e volta: só em "deu certo" */
     --dur-rapida: 160ms;
     --dur-media: 280ms;
-    --granulado-a: rgba(216, 27, 96, 0.5);
-    --granulado-b: rgba(240, 98, 146, 0.62);
+    --granulado-a: rgba(122, 69, 200, 0.5);
+    --granulado-b: rgba(230, 80, 140, 0.55);
     --granulado-c: rgba(255, 255, 255, 0.92);
     color-scheme: light;
 }
@@ -42,53 +42,53 @@
 /* Modo escuro: segue o celular/PC do cliente, a não ser que ele escolha no botão 🌙/☀️ */
 @media (prefers-color-scheme: dark) {
     :root:not([data-tema="claro"]) {
-        --cor-primaria: #f06292;
-        --cor-primaria-escura: #f48fb1;
-        --cor-secundaria: #3d2530;
-        --cor-rosa-claro: #3a2430;
-        --cor-fundo: #1a1417;
-        --cor-card: #251c20;
-        --cor-texto: #f3e9ec;
-        --cor-texto-suave: #b9a7ae;
-        --cor-borda: #3a2d33;
-        --cor-superficie: #2e2328;
-        --cor-chip: rgba(46, 35, 40, 0.85);
-        --cor-campo-borda: #4a3a41;
-        --cor-topo-texto: #e0cbd3;
-        --cor-desabilitado: #4a3d43;
+        --cor-primaria: #c4a1f5;
+        --cor-primaria-escura: #d4b8fa;
+        --cor-secundaria: #33243f;
+        --cor-rosa-claro: #2f2340;
+        --cor-fundo: #17131c;
+        --cor-card: #211a28;
+        --cor-texto: #efe8f5;
+        --cor-texto-suave: #b5a8c0;
+        --cor-borda: #362c40;
+        --cor-superficie: #2a2133;
+        --cor-chip: rgba(42, 33, 51, 0.85);
+        --cor-campo-borda: #45384f;
+        --cor-topo-texto: #ddd0e8;
+        --cor-desabilitado: #463c50;
         --cor-erro-fundo: #4a1f2a;
         --cor-erro-texto: #ffb3c0;
-        --cor-fundo-transparente: rgba(26, 20, 23, 0);
+        --cor-fundo-transparente: rgba(23, 19, 28, 0);
         --sombra: 0 4px 14px rgba(0, 0, 0, 0.35);
-        --granulado-a: rgba(240, 98, 146, 0.5);
-        --granulado-b: rgba(255, 182, 193, 0.32);
-        --granulado-c: rgba(243, 233, 236, 0.24);
+        --granulado-a: rgba(196, 161, 245, 0.45);
+        --granulado-b: rgba(230, 80, 140, 0.4);
+        --granulado-c: rgba(239, 232, 245, 0.24);
         color-scheme: dark;
     }
 }
 
 :root[data-tema="escuro"] {
-    --cor-primaria: #f06292;
-    --cor-primaria-escura: #f48fb1;
-    --cor-secundaria: #3d2530;
-    --cor-rosa-claro: #3a2430;
-    --cor-fundo: #1a1417;
-    --cor-card: #251c20;
-    --cor-texto: #f3e9ec;
-    --cor-texto-suave: #b9a7ae;
-    --cor-borda: #3a2d33;
-    --cor-superficie: #2e2328;
-    --cor-chip: rgba(46, 35, 40, 0.85);
-    --cor-campo-borda: #4a3a41;
-    --cor-topo-texto: #e0cbd3;
-    --cor-desabilitado: #4a3d43;
+    --cor-primaria: #c4a1f5;
+    --cor-primaria-escura: #d4b8fa;
+    --cor-secundaria: #33243f;
+    --cor-rosa-claro: #2f2340;
+    --cor-fundo: #17131c;
+    --cor-card: #211a28;
+    --cor-texto: #efe8f5;
+    --cor-texto-suave: #b5a8c0;
+    --cor-borda: #362c40;
+    --cor-superficie: #2a2133;
+    --cor-chip: rgba(42, 33, 51, 0.85);
+    --cor-campo-borda: #45384f;
+    --cor-topo-texto: #ddd0e8;
+    --cor-desabilitado: #463c50;
     --cor-erro-fundo: #4a1f2a;
     --cor-erro-texto: #ffb3c0;
-    --cor-fundo-transparente: rgba(26, 20, 23, 0);
+    --cor-fundo-transparente: rgba(23, 19, 28, 0);
     --sombra: 0 4px 14px rgba(0, 0, 0, 0.35);
-    --granulado-a: rgba(240, 98, 146, 0.5);
-    --granulado-b: rgba(255, 182, 193, 0.32);
-    --granulado-c: rgba(243, 233, 236, 0.24);
+    --granulado-a: rgba(196, 161, 245, 0.45);
+    --granulado-b: rgba(230, 80, 140, 0.4);
+    --granulado-c: rgba(239, 232, 245, 0.24);
     color-scheme: dark;
 }
 
@@ -143,25 +143,28 @@ button, input, textarea, select { font-family: inherit; }
 }
 
 .topo-logo {
-    width: 84px;
-    height: 84px;
-    margin: 0 auto 12px;
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 6px;
     border-radius: 50%;
-    background: var(--cor-superficie);
+    /* Fundo rosa-lilás da logo: igual nos dois temas, como um selo */
+    background: #fbdcf1;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 44px;
     box-shadow: var(--sombra);
 }
+.topo-logo .logo-cupcake { width: 78%; height: 78%; translate: 0 -3%; }
 
+/* Nome em letra cursiva fininha, como na logo */
 .topo h1 {
-    font-family: 'Pacifico', cursive;
+    font-family: 'Sacramento', cursive;
     font-weight: 400;
     color: var(--cor-primaria-escura);
-    font-size: clamp(28px, 7vw, 40px);
-    margin: 0 0 6px;
-    line-height: 1.2;
+    font-size: clamp(46px, 13vw, 62px);
+    -webkit-text-stroke: 0.6px currentColor; /* engrossa um tiquinho o traço, pra ler melhor */
+    margin: 0;
+    line-height: 1.15;
 }
 
 .topo p {
@@ -169,6 +172,16 @@ button, input, textarea, select { font-family: inherit; }
     max-width: 420px;
     color: var(--cor-topo-texto);
     font-size: 16px;
+}
+
+/* "DOCES FEITOS COM AMOR", em letras separadas como na logo */
+.topo .topo-lema {
+    margin: 0 auto 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cor-topo-texto);
 }
 
 .topo-links {
@@ -219,7 +232,7 @@ button, input, textarea, select { font-family: inherit; }
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
     text-align: center;
 }
-.janela-app::backdrop { background: rgba(30, 15, 20, 0.5); }
+.janela-app::backdrop { background: rgba(25, 15, 35, 0.5); }
 .janela-app[open] { animation: janela-entra var(--dur-media) var(--ease-saida); }
 .janela-app img { border-radius: 16px; display: block; margin: 0 auto 12px; }
 .janela-app h2 { margin: 0 0 6px; font-size: 20px; }
@@ -509,7 +522,7 @@ button, input, textarea, select { font-family: inherit; }
 @media (hover: hover) {
     .produto-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 10px 22px rgba(150, 60, 90, 0.14);
+        box-shadow: 0 10px 22px rgba(100, 60, 150, 0.14);
     }
 }
 
@@ -538,7 +551,7 @@ button, input, textarea, select { font-family: inherit; }
     position: absolute;
     top: 10px;
     left: 10px;
-    background: rgba(58, 42, 47, 0.85);
+    background: rgba(50, 36, 62, 0.85);
     color: white;
     font-size: 12px;
     font-weight: 700;
@@ -663,7 +676,7 @@ form { margin: 0; }
     padding: 14px 20px;
     border-radius: 999px;
     font-weight: 800;
-    box-shadow: 0 8px 20px rgba(216, 27, 96, 0.35);
+    box-shadow: 0 8px 20px rgba(122, 69, 200, 0.35);
 }
 
 .barra-carrinho .contador {
@@ -839,7 +852,7 @@ form { margin: 0; }
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    box-shadow: inset 0 0 0 1px rgba(58, 42, 47, 0.06);
+    box-shadow: inset 0 0 0 1px rgba(50, 36, 62, 0.06);
 }
 
 .item-foto img { width: 100%; height: 100%; object-fit: cover; }
@@ -972,7 +985,7 @@ form { margin: 0; }
 .campo textarea:focus {
     outline: none;
     border-color: var(--cor-primaria);
-    box-shadow: 0 0 0 3px rgba(216, 27, 96, 0.12);
+    box-shadow: 0 0 0 3px rgba(122, 69, 200, 0.12);
 }
 
 .campo textarea { resize: vertical; }
@@ -1315,7 +1328,7 @@ form { margin: 0; }
         width: calc((100% - 10px - 6px) / 2);
         border-radius: 999px;
         background: var(--cor-botao);
-        box-shadow: 0 4px 12px rgba(216, 27, 96, 0.28);
+        box-shadow: 0 4px 12px rgba(122, 69, 200, 0.28);
         transition: transform var(--dur-media) var(--ease-saida);
     }
 
@@ -1413,7 +1426,7 @@ form { margin: 0; }
 
 .aba:focus-visible { outline-offset: -3px; }
 .campo input:focus-visible,
-.campo textarea:focus-visible { box-shadow: 0 0 0 3px rgba(216, 27, 96, 0.28); }
+.campo textarea:focus-visible { box-shadow: 0 0 0 3px rgba(122, 69, 200, 0.28); }
 
 /* Carrinho: as caixas sobem em sequência ao abrir a página */
 .carrinho-container .caixa,

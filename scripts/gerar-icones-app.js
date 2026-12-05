@@ -9,63 +9,50 @@ const sharp = require('sharp');
 
 const PASTA = path.join(__dirname, '../public/app');
 
-// Cupcake desenhado num quadro de 512x512 (centro em 256, 256)
-const CUPCAKE = `
-    <g>
-        <!-- forminha -->
-        <path d="M168 300 L344 300 L318 424 Q316 432 308 432 L204 432 Q196 432 194 424 Z" fill="#d81b60"/>
-        <path d="M206 300 L218 432 M244 300 L248 432 M268 300 L264 432 M306 300 L294 432" stroke="#ad1457" stroke-width="7" stroke-linecap="round"/>
-        <!-- cobertura -->
-        <path d="M150 300 Q146 262 186 256 Q188 222 226 220 Q236 186 272 192 Q306 196 304 226 Q340 230 334 262 Q368 268 362 300 Q360 318 340 318 L172 318 Q152 318 150 300 Z" fill="#fff6f9"/>
-        <path d="M168 300 Q190 290 214 302 Q238 290 262 302 Q286 290 310 302 Q330 292 348 300" fill="none" stroke="#f8d7e3" stroke-width="7" stroke-linecap="round"/>
-        <path d="M200 262 Q226 252 252 262 Q280 252 306 262" fill="none" stroke="#f8d7e3" stroke-width="7" stroke-linecap="round"/>
-        <!-- granulado -->
-        <rect x="190" y="276" width="22" height="9" rx="4.5" fill="#d81b60" transform="rotate(-25 201 280)"/>
-        <rect x="292" y="278" width="22" height="9" rx="4.5" fill="#f9a825" transform="rotate(30 303 282)"/>
-        <rect x="240" y="234" width="22" height="9" rx="4.5" fill="#42a5f5" transform="rotate(15 251 238)"/>
-        <rect x="248" y="282" width="22" height="9" rx="4.5" fill="#66bb6a" transform="rotate(-60 259 286)"/>
-        <rect x="284" y="238" width="20" height="9" rx="4.5" fill="#f06292" transform="rotate(-35 294 242)"/>
-        <rect x="212" y="240" width="20" height="9" rx="4.5" fill="#f9a825" transform="rotate(50 222 244)"/>
-        <!-- cereja -->
-        <path d="M262 168 Q270 140 292 128" fill="none" stroke="#6d4c41" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="258" cy="186" r="25" fill="#c2185b"/>
-        <circle cx="249" cy="177" r="8" fill="#ffffff" opacity="0.55"/>
-    </g>`;
+// O cupcake vem do mesmo desenho da logo que aparece no site (views/partials/logo-cupcake.ejs)
+const ARQUIVO_LOGO = path.join(__dirname, '../views/partials/logo-cupcake.ejs');
+function cupcake() {
+    return fs.readFileSync(ARQUIVO_LOGO, 'utf8')
+        .replace(/<%#[\s\S]*?%>/g, '')
+        .replace(/^[\s\S]*?<svg[^>]*>/, '')
+        .replace(/<\/svg>[\s\S]*$/, '');
+}
 
 const TEMAS = {
-    loja: {
-        fundo: `<linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#ffe4ec"/>
-                    <stop offset="1" stop-color="#ffb6c1"/>
-                </linearGradient>`
-    },
-    painel: {
-        fundo: `<linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#334155"/>
-                    <stop offset="1" stop-color="#0f172a"/>
-                </linearGradient>`
-    }
+    // Loja: rosa-lilás da logo
+    loja: `<linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+               <stop offset="0" stop-color="#fde8f7"/>
+               <stop offset="1" stop-color="#f6cfeb"/>
+           </linearGradient>`,
+    // Painel: roxo bem escuro, pra Raissa não confundir os dois apps na tela do celular
+    painel: `<linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+                 <stop offset="0" stop-color="#3d2b58"/>
+                 <stop offset="1" stop-color="#1b1328"/>
+             </linearGradient>`
 };
 
 // cantos: arredonda o fundo (ícone comum). escala: tamanho do cupcake (o "maskable" precisa
 // de folga, porque o Android recorta o ícone em círculo ou gota).
 function desenho(tema, { cantos = 0, escala = 1 }) {
-    // O cupcake ocupa de y=128 a y=432: centraliza na altura
-    const deslocar = 256 - 280;
-    const transformar = `translate(256 256) scale(${escala}) translate(-256 ${-256 + deslocar})`;
+    // O cupcake ocupa mais ou menos x 42-166 e y 4-181 no quadro de 200: centraliza ele
+    const transformar = `translate(256 256) scale(${escala * 2}) translate(-104 -93)`;
+    const fundoPainel = tema === 'painel'
+        ? `<circle cx="256" cy="256" r="${Math.round(192 * escala)}" fill="#fbdcf1"/>`
+        : '';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <defs>${TEMAS[tema].fundo}</defs>
+        <defs>${TEMAS[tema]}</defs>
         <rect width="512" height="512" rx="${cantos}" fill="url(#fundo)"/>
-        <g transform="${transformar}">${CUPCAKE}</g>
+        ${fundoPainel}
+        <g transform="${transformar}">${cupcake()}</g>
     </svg>`;
 }
 
 const ARQUIVOS = [
     // [nome, tamanho, opções]
-    ['icone-192.png', 192, { cantos: 112, escala: 1.15 }],
-    ['icone-512.png', 512, { cantos: 112, escala: 1.15 }],
-    ['maskable-512.png', 512, { escala: 1.05 }],
-    ['apple-180.png', 180, { escala: 1.05 }]
+    ['icone-192.png', 192, { cantos: 112, escala: 1.05 }],
+    ['icone-512.png', 512, { cantos: 112, escala: 1.05 }],
+    ['maskable-512.png', 512, { escala: 0.86 }],
+    ['apple-180.png', 180, { escala: 1 }]
 ];
 
 async function gerar() {

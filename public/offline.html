@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#ffb6c1" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#3d2530" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f9d9f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#33243f" media="(prefers-color-scheme: dark)">
     <meta name="robots" content="noindex">
     <title>Sem internet</title>
     <!-- Página que o app mostra quando a internet cai. Fica guardada no celular (sw.js),
          por isso não carrega nada de fora: nem fonte, nem estilo, nem script. -->
     <style>
         :root {
-            --fundo: #fcf9f2;
-            --topo: #ffb6c1;
-            --texto: #3a2a2f;
-            --suave: #6f5f65;
-            --botao: #d81b60;
+            --fundo: #fcf8fd;
+            --topo: #f9d9f0;
+            --texto: #3a2a45;
+            --suave: #6f6179;
+            --botao: #7a45c8;
             color-scheme: light dark;
         }
         @media (prefers-color-scheme: dark) {
-            :root { --fundo: #1a1417; --topo: #3d2530; --texto: #f3e9ec; --suave: #b9a7ae; }
+            :root { --fundo: #17131c; --topo: #33243f; --texto: #efe8f5; --suave: #b5a8c0; }
         }
         * { box-sizing: border-box; }
         body {
@@ -36,7 +36,7 @@
             text-align: center;
         }
         main { max-width: 360px; }
-        img { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 6px 20px rgba(150, 60, 90, 0.18); }
+        img { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 6px 20px rgba(100, 60, 150, 0.18); }
         h1 { font-size: 24px; margin: 20px 0 8px; }
         p { color: var(--suave); font-size: 16px; line-height: 1.5; margin: 0 0 24px; }
         a {
