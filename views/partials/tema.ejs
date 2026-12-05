@@ -38,7 +38,11 @@
             raiz.classList.add('trocando-tema');
             try {
                 const transicao = document.startViewTransition(trocarTema);
-                transicao.finished.finally(() => raiz.classList.remove('trocando-tema'));
+                // Se o navegador cancelar a animação (ex: mudou de página no meio), o tema já
+                // trocou do mesmo jeito: não é erro, então não deixa o console acusar
+                transicao.ready.catch(() => {});
+                transicao.updateCallbackDone.catch(() => {});
+                transicao.finished.catch(() => {}).finally(() => raiz.classList.remove('trocando-tema'));
             } catch (erro) {
                 raiz.classList.remove('trocando-tema');
                 trocarTema();

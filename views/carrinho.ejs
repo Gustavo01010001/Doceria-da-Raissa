@@ -302,8 +302,13 @@
                 const linhas = [...document.querySelectorAll('#caixa-pedido .item')];
                 await Promise.all(linhas.map(sumir));
                 const trocar = () => document.querySelector('main').replaceWith(document.importNode(principalNovo, true));
-                if (podeAnimar() && document.startViewTransition) await document.startViewTransition(trocar).updateCallbackDone;
-                else trocar();
+                if (podeAnimar() && document.startViewTransition) {
+                    const transicao = document.startViewTransition(trocar);
+                    transicao.ready.catch(() => {}); // animação cancelada não é erro: a troca acontece igual
+                    await transicao.updateCallbackDone;
+                } else {
+                    trocar();
+                }
                 return;
             }
 

@@ -30,4 +30,10 @@
     }
     window.addEventListener('pageswap', semErroNaTransicao);
     window.addEventListener('pagereveal', semErroNaTransicao);
+    // Rede de proteção: se alguma animação de troca de página for cancelada por um caminho que
+    // não passou pelos avisos acima, ignora só esse aviso. Qualquer outro erro continua aparecendo.
+    window.addEventListener('unhandledrejection', (evento) => {
+        const motivo = evento.reason;
+        if (motivo && motivo.name === 'InvalidStateError' && /transition/i.test(motivo.message || '')) evento.preventDefault();
+    });
 </script>

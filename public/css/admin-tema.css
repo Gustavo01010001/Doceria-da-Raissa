@@ -303,3 +303,14 @@ input[type="text"], textarea { background-color: var(--card-bg); }
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 :root[data-leve] *, :root[data-leve] *::before, :root[data-leve] *::after { animation: none !important; transition: none !important; }
+
+/* Troca de página macia, igual à loja. A loja e o login já ligam isso: se o painel não ligasse,
+   o navegador começava a animação no login e desistia ao abrir o painel (erro no console). */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 220ms; }
+:root[data-leve]::view-transition-group(*),
+:root[data-leve]::view-transition-old(*),
+:root[data-leve]::view-transition-new(*) { animation: none !important; }
