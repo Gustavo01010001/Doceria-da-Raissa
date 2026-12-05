@@ -1,7 +1,7 @@
 <%#
     "Baixar o app": liga os botões de instalar da página e mostra o passo a passo no iPhone.
     tipo: 'loja' ou 'painel'. Na página, use:
-      data-app-mostrar   -> aparece só quando dá pra instalar (fica escondido com o atributo hidden)
+      data-app-mostrar   -> aparece no celular (sempre) e no PC quando dá pra instalar (fica escondido com hidden)
       data-app-instalar  -> botão que instala
       data-app-dispensar -> botão "Agora não" (não mostra mais neste aparelho)
 %>
@@ -9,12 +9,31 @@
 <dialog class="janela-app" id="janela-app" aria-labelledby="janela-app-titulo">
     <img src="/app/<%= appPainel ? 'painel' : 'loja' %>-icone-192.png" alt="" width="64" height="64">
     <h2 id="janela-app-titulo"><%= appPainel ? 'Instalar o painel' : 'Baixar o app' %></h2>
-    <p>No iPhone é assim, pelo Safari:</p>
-    <ol>
-        <li><i class="ph-bold ph-export" aria-hidden="true"></i><span>Toque em <strong>Compartilhar</strong> (o quadradinho com a seta pra cima). Se não aparecer, toque antes em <strong>•••</strong>.</span></li>
-        <li><i class="ph-bold ph-plus-square" aria-hidden="true"></i><span>Escolha <strong>Adicionar à Tela de Início</strong>.</span></li>
-        <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Toque em <strong>Adicionar</strong>. Pronto: o ícone aparece na tela do celular.</span></li>
-    </ol>
+    <%# Só um dos passo a passo aparece, conforme o celular (o script escolhe) %>
+    <div data-passos="iphone" hidden>
+        <p>No iPhone é assim, pelo Safari:</p>
+        <ol>
+            <li><i class="ph-bold ph-export" aria-hidden="true"></i><span>Toque em <strong>Compartilhar</strong> (o quadradinho com a seta pra cima). Se não aparecer, toque antes em <strong>•••</strong>.</span></li>
+            <li><i class="ph-bold ph-plus-square" aria-hidden="true"></i><span>Escolha <strong>Adicionar à Tela de Início</strong>.</span></li>
+            <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Toque em <strong>Adicionar</strong>. Pronto: o ícone aparece na tela do celular.</span></li>
+        </ol>
+    </div>
+    <div data-passos="android" hidden>
+        <p>No Android é assim, pelo Chrome:</p>
+        <ol>
+            <li><i class="ph-bold ph-dots-three-vertical" aria-hidden="true"></i><span>Toque nos <strong>três pontinhos</strong> no canto de cima da tela.</span></li>
+            <li><i class="ph-bold ph-plus-square" aria-hidden="true"></i><span>Escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</span></li>
+            <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Toque em <strong>Instalar</strong>. Pronto: o ícone aparece na tela do celular.</span></li>
+        </ol>
+    </div>
+    <div data-passos="dentro-de-app" hidden>
+        <p>Dentro do Instagram não dá pra instalar. Abra o site no navegador do celular:</p>
+        <ol>
+            <li><i class="ph-bold ph-dots-three" aria-hidden="true"></i><span>Toque nos <strong>três pontinhos</strong> no canto de cima da tela.</span></li>
+            <li><i class="ph-bold ph-arrow-square-out" aria-hidden="true"></i><span>Escolha <strong>Abrir no navegador</strong> (pode aparecer como <strong>Abrir no Chrome</strong> ou <strong>no Safari</strong>).</span></li>
+            <li><i class="ph-bold ph-device-mobile" aria-hidden="true"></i><span>Lá, toque em <strong>Baixar app</strong> de novo.</span></li>
+        </ol>
+    </div>
     <form method="dialog">
         <button type="submit" class="janela-app-ok">Entendi</button>
     </form>
@@ -34,15 +53,25 @@
         try { if (localStorage.getItem(chave)) return; } catch (erro) {}
 
         const janela = document.getElementById('janela-app');
-        const iPhone = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const quem = navigator.userAgent;
+        const iPhone = /iphone|ipad|ipod/i.test(quem) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const android = /android/i.test(quem);
+        // Navegador de dentro do Instagram/Facebook: não deixa instalar, tem que abrir no navegador
+        const dentroDeOutroApp = /instagram|fban|fbav|fb_iab/i.test(quem);
+        const celular = iPhone || android || /mobi/i.test(quem);
         let convite = null; // o pedido de instalação do Chrome/Edge/Samsung (Android e PC)
 
         function mostrar(sim) {
             document.querySelectorAll('[data-app-mostrar]').forEach(elemento => { elemento.hidden = !sim; });
         }
 
-        // No iPhone não existe botão automático: o botão abre o passo a passo
-        if (iPhone) mostrar(true);
+        // Qual passo a passo a janelinha mostra quando o navegador não instala sozinho
+        const passos = dentroDeOutroApp ? 'dentro-de-app' : (iPhone ? 'iphone' : 'android');
+        janela.querySelectorAll('[data-passos]').forEach(bloco => { bloco.hidden = bloco.dataset.passos !== passos; });
+
+        // No celular o botão aparece sempre: se o navegador não instalar sozinho, abre o passo a passo.
+        // No computador, só aparece quando o navegador avisa que dá pra instalar.
+        if (celular) mostrar(true);
 
         // Android e PC: o navegador avisa quando o site pode ser instalado
         window.addEventListener('beforeinstallprompt', (evento) => {
@@ -63,8 +92,8 @@
                     pedido.prompt();
                     const { outcome } = await pedido.userChoice;
                     if (outcome === 'accepted') mostrar(false);
-                    else if (!iPhone) mostrar(false); // se mudar de ideia, o navegador avisa de novo depois
-                } else if (iPhone && janela.showModal) {
+                    else if (!celular) mostrar(false); // se mudar de ideia, o navegador avisa de novo depois
+                } else if (celular && janela.showModal) {
                     janela.showModal();
                 }
             });
