@@ -73,7 +73,11 @@ npm run dev            # mesmo, com nodemon (reinicia sozinho)
 - Visual: rosa dos botões `--cor-botao: #d81b60` (contraste 4,96), verde do WhatsApp `#15803d`.
 - Desempenho: ícones locais (antes ~670 KB do unpkg), miniaturas de 600px na vitrine, carrinho e painel,
   modo leve automático em aparelho fraco (até 2 GB de memória), sem animações com "reduzir movimento".
-- `nodemon` fixo em 3.1.11 (correção de segurança). `npm audit`: 0 vulnerabilidades.
+- `nodemon` fixo em 3.1.11 (correção de segurança).
+- `npm audit` (05/12/2026): sobra 1 aviso "alto" no `tar` (até 8.0.1), que vem do `sqlite3` (já na
+  última versão, 6.0.1, que pede `tar` ^7). O `tar` só roda na instalação, abrindo arquivos do próprio
+  sqlite3 e do Node: nunca com o site no ar nem com nada que cliente envie. **Não forçar `tar` 8
+  com `overrides`:** a versão 8 foi reescrita e quebra a extração (testado). Esperar o sqlite3 atualizar.
 - CSP com nonce: todo `<script>` leva `nonce="<%= nonce %>"`. Nada de `onsubmit`/`onclick` nem
   `javascript:` nas telas (a CSP bloqueia); pedir confirmação é com `<form data-confirmar="...">`.
 - Mensagem do WhatsApp: nome e endereço numa linha só e sem `* _ ~ \``; observações vão como citação
