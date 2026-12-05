@@ -27,6 +27,16 @@
     <a href="/admin/vendas" class="<%= ativa === 'vendas' ? 'ativa' : '' %>"><i class="ph ph-chart-bar"></i> Vendas</a>
 </nav>
 
+<div class="convite-app" data-app-mostrar hidden>
+    <img src="/app/painel-icone-192.png" alt="" width="44" height="44">
+    <p><strong>Instale o painel no celular</strong> <span>Abra os pedidos com um toque, como um aplicativo.</span></p>
+    <div class="convite-app-botoes">
+        <button type="button" class="convite-app-instalar" data-app-instalar>Instalar</button>
+        <button type="button" class="convite-app-depois" data-app-dispensar>Agora não</button>
+    </div>
+</div>
+<%- include('app-instalar', { tipo: 'painel' }) %>
+
 <script nonce="<%= nonce %>">
     // Botões que pedem confirmação antes (ex: excluir doce, cancelar pedido): <form data-confirmar="...">
     document.addEventListener('submit', (evento) => {

@@ -106,6 +106,43 @@ app.locals.versao = Math.round(Math.max(...fs.readdirSync(PASTA_CSS).map(arquivo
 app.use('/css', express.static(PASTA_CSS, { maxAge: producao ? '30d' : 0 }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+// "Baixar o app": a ficha que o celular/PC lê pra instalar o site como aplicativo (nome, ícone,
+// cor e página que abre). São dois apps: a loja (pra clientes) e o painel (pra chef).
+// O app abre o próprio site, então tudo continua funcionando igual a entrar pelo link.
+function fichaDoApp(tipo) {
+    const icones = [
+        { src: `/app/${tipo}-icone-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: `/app/${tipo}-icone-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: `/app/${tipo}-maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+    ];
+    const comum = { lang: 'pt-BR', dir: 'ltr', display: 'standalone', scope: '/', icons: icones };
+    if (tipo === 'painel') {
+        return {
+            ...comum,
+            id: '/admin',
+            name: `Painel - ${loja.nome}`,
+            short_name: 'Painel',
+            description: 'Cardápio, pedidos e vendas da loja',
+            start_url: '/admin',
+            background_color: '#f8fafc',
+            theme_color: '#ffffff'
+        };
+    }
+    return {
+        ...comum,
+        id: '/',
+        name: loja.nome,
+        short_name: loja.nomeCurto,
+        description: loja.slogan,
+        start_url: '/',
+        background_color: '#fcf9f2',
+        theme_color: '#ffb6c1'
+    };
+}
+
+app.get('/manifest.webmanifest', (req, res) => res.type('application/manifest+json').json(fichaDoApp('loja')));
+app.get('/painel.webmanifest', (req, res) => res.type('application/manifest+json').json(fichaDoApp('painel')));
+
 // No PC de desenvolvimento, avisa se alguma tela usa um ícone que ainda não foi gerado
 if (!producao) {
     const faltando = require('./scripts/gerar-icones').iconesFaltando();

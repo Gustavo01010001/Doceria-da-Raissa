@@ -1,0 +1,85 @@
+<%#
+    "Baixar o app": liga os botões de instalar da página e mostra o passo a passo no iPhone.
+    tipo: 'loja' ou 'painel'. Na página, use:
+      data-app-mostrar   -> aparece só quando dá pra instalar (fica escondido com o atributo hidden)
+      data-app-instalar  -> botão que instala
+      data-app-dispensar -> botão "Agora não" (não mostra mais neste aparelho)
+%>
+<% const appPainel = typeof tipo !== 'undefined' && tipo === 'painel'; %>
+<dialog class="janela-app" id="janela-app" aria-labelledby="janela-app-titulo">
+    <img src="/app/<%= appPainel ? 'painel' : 'loja' %>-icone-192.png" alt="" width="64" height="64">
+    <h2 id="janela-app-titulo"><%= appPainel ? 'Instalar o painel' : 'Baixar o app' %></h2>
+    <p>No iPhone é assim, pelo Safari:</p>
+    <ol>
+        <li><i class="ph-bold ph-export" aria-hidden="true"></i><span>Toque em <strong>Compartilhar</strong> (o quadradinho com a seta pra cima). Se não aparecer, toque antes em <strong>•••</strong>.</span></li>
+        <li><i class="ph-bold ph-plus-square" aria-hidden="true"></i><span>Escolha <strong>Adicionar à Tela de Início</strong>.</span></li>
+        <li><i class="ph-bold ph-check-circle" aria-hidden="true"></i><span>Toque em <strong>Adicionar</strong>. Pronto: o ícone aparece na tela do celular.</span></li>
+    </ol>
+    <form method="dialog">
+        <button type="submit" class="janela-app-ok">Entendi</button>
+    </form>
+</dialog>
+<script nonce="<%= nonce %>">
+    (function () {
+        // O ajudante só mostra a página "sem internet" quando a conexão cai (veja public/sw.js)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+        }
+
+        // Já está dentro do app instalado: não oferece instalar de novo
+        const dentroDoApp = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+        if (dentroDoApp) return;
+
+        const chave = 'app-dispensado-<%= appPainel ? 'painel' : 'loja' %>';
+        try { if (localStorage.getItem(chave)) return; } catch (erro) {}
+
+        const janela = document.getElementById('janela-app');
+        const iPhone = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        let convite = null; // o pedido de instalação do Chrome/Edge/Samsung (Android e PC)
+
+        function mostrar(sim) {
+            document.querySelectorAll('[data-app-mostrar]').forEach(elemento => { elemento.hidden = !sim; });
+        }
+
+        // No iPhone não existe botão automático: o botão abre o passo a passo
+        if (iPhone) mostrar(true);
+
+        // Android e PC: o navegador avisa quando o site pode ser instalado
+        window.addEventListener('beforeinstallprompt', (evento) => {
+            evento.preventDefault(); // usa o nosso botão no lugar da faixa do navegador
+            convite = evento;
+            mostrar(true);
+        });
+        window.addEventListener('appinstalled', () => {
+            convite = null;
+            mostrar(false);
+        });
+
+        document.querySelectorAll('[data-app-instalar]').forEach(botao => {
+            botao.addEventListener('click', async () => {
+                if (convite) {
+                    const pedido = convite;
+                    convite = null; // o navegador só deixa usar uma vez
+                    pedido.prompt();
+                    const { outcome } = await pedido.userChoice;
+                    if (outcome === 'accepted') mostrar(false);
+                    else if (!iPhone) mostrar(false); // se mudar de ideia, o navegador avisa de novo depois
+                } else if (iPhone && janela.showModal) {
+                    janela.showModal();
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-app-dispensar]').forEach(botao => {
+            botao.addEventListener('click', () => {
+                mostrar(false);
+                try { localStorage.setItem(chave, 'sim'); } catch (erro) {}
+            });
+        });
+
+        // Toque fora da janelinha fecha
+        janela.addEventListener('click', (evento) => {
+            if (evento.target === janela) janela.close();
+        });
+    })();
+</script>

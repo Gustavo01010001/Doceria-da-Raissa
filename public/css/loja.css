@@ -179,7 +179,8 @@ button, input, textarea, select { font-family: inherit; }
     margin-top: 18px;
 }
 
-.topo-links a {
+.topo-links a,
+.topo-links .link-app {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -194,8 +195,72 @@ button, input, textarea, select { font-family: inherit; }
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
 }
 
-.topo-links a:hover { background: var(--cor-superficie); }
+.topo-links a:hover,
+.topo-links .link-app:hover { background: var(--cor-superficie); }
 .topo-links i { font-size: 18px; }
+
+/* "Baixar app": só aparece quando o aparelho deixa instalar (o script tira o hidden) */
+.topo-links .link-app {
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+.topo-links .link-app[hidden] { display: none; }
+
+/* Passo a passo de instalar no iPhone */
+.janela-app {
+    width: min(360px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    border: none;
+    border-radius: 24px;
+    padding: 24px 20px 20px;
+    background: var(--cor-card);
+    color: var(--cor-texto);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+.janela-app::backdrop { background: rgba(30, 15, 20, 0.5); }
+.janela-app[open] { animation: janela-entra var(--dur-media) var(--ease-saida); }
+.janela-app img { border-radius: 16px; display: block; margin: 0 auto 12px; }
+.janela-app h2 { margin: 0 0 6px; font-size: 20px; }
+.janela-app p { margin: 0 0 16px; color: var(--cor-texto-suave); }
+.janela-app ol {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    text-align: left;
+}
+.janela-app li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--cor-rosa-claro);
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+.janela-app li i { font-size: 22px; color: var(--cor-primaria-escura); flex-shrink: 0; }
+.janela-app form { margin: 0; }
+.janela-app-ok {
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 999px;
+    background: var(--cor-botao);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.janela-app-ok:hover { background: var(--cor-botao-hover); }
+
+@keyframes janela-entra {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+}
 
 .topo-simples {
     background: var(--cor-secundaria);
@@ -1309,6 +1374,8 @@ form { margin: 0; }
 /* Resposta ao toque: tudo que é apertável afunda um pouquinho e tem transição no hover */
 .btn-tema,
 .topo-links a,
+.topo-links .link-app,
+.janela-app-ok,
 .btn-icone,
 .filtro,
 .opcao,
@@ -1325,6 +1392,8 @@ form { margin: 0; }
 
 .btn-tema:active,
 .topo-links a:active,
+.topo-links .link-app:active,
+.janela-app-ok:active,
 .btn-icone:active,
 .filtro:active,
 .contador button:not(:disabled):active,

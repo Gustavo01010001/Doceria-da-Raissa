@@ -1,0 +1,8 @@
+<%# Ficha do app (pra instalar o site como aplicativo). tipo: 'loja' ou 'painel' %>
+<% const appPainel = typeof tipo !== 'undefined' && tipo === 'painel'; %>
+<link rel="manifest" href="<%= appPainel ? '/painel.webmanifest' : '/manifest.webmanifest' %>">
+<link rel="apple-touch-icon" href="/app/<%= appPainel ? 'painel' : 'loja' %>-apple-180.png">
+<meta name="apple-mobile-web-app-title" content="<%= appPainel ? 'Painel' : loja.nomeCurto %>">
+<% if (appPainel) { %>
+<link rel="icon" type="image/png" href="/app/painel-icone-192.png">
+<% } %>

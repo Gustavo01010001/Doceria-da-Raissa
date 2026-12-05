@@ -23,6 +23,9 @@
                     <i class="ph-bold ph-instagram-logo"></i> @<%= loja.instagram %>
                 </a>
             <% } %>
+            <button type="button" class="link-app" data-app-mostrar data-app-instalar hidden>
+                <i class="ph-bold ph-device-mobile"></i> Baixar app
+            </button>
         </div>
     </header>
 
@@ -259,5 +262,6 @@
         });
     </script>
 
+    <%- include('partials/app-instalar', { tipo: 'loja' }) %>
 </body>
 </html>

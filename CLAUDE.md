@@ -82,6 +82,11 @@ npm run dev            # mesmo, com nodemon (reinicia sozinho)
 - Carrinho na tela: +, − e Remover atualizam sem recarregar (fetch numa fila, um toque por vez), pra não
   apagar o que a cliente já digitou. "Enviar pedido" espera a fila terminar. Sem JavaScript, os mesmos
   formulários funcionam do jeito antigo (POST e recarrega). Testar sempre com +, −, Remover e o último doce.
+- App (PWA): dois apps instaláveis, a loja (`/manifest.webmanifest`, abre `/`) e o painel
+  (`/painel.webmanifest`, abre `/admin`). O app abre o próprio site: nada de cardápio guardado.
+  O `public/sw.js` só mostra `offline.html` quando a internet cai; POST nunca passa por ele.
+  Botão "Baixar app" na vitrine e convite no painel (`partials/app-instalar.ejs`); no iPhone abre
+  o passo a passo. Ícones em `public/app/` gerados por `npm run icones-app` (não editar à mão).
 - Servidor: em produção o Node escuta só em `127.0.0.1` (o Caddy fica na frente). A prévia do link
   usa `LOJA_URL` ou o endereço do DuckDNS, nunca o cabeçalho `Host`.
 
