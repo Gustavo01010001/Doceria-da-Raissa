@@ -151,7 +151,9 @@
 
         .pico { margin: 0 0 14px; font-size: 14px; }
         .mapa-rolagem { overflow-x: auto; }
-        .mapa { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 13px; }
+        .mapa { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 13px; table-layout: fixed; }
+        .mapa thead th:first-child { width: 40px; }
+        .faixa-curta { display: none; }
         .mapa th { font-weight: 600; color: var(--text-muted); text-align: center; padding: 2px; }
         .mapa thead th small { display: block; font-weight: 500; font-size: 11px; }
         .mapa tbody th { text-align: left; width: 44px; }
@@ -164,10 +166,10 @@
         :root[data-tema="escuro"] .mapa .nivel-3 { color: #ffffff; }
         @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .mapa .nivel-3 { color: #ffffff; } }
 
-        .horas { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; align-items: end; margin-top: 18px; }
+        .horas { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; align-items: end; margin-top: 18px; }
         .hora-barra { height: 56px; display: flex; align-items: flex-end; background: var(--superficie-suave); border-radius: 4px; overflow: hidden; }
         .hora-barra div { width: 100%; background: var(--brand-color); border-radius: 4px 4px 0 0; }
-        .hora span { display: block; font-size: 10px; color: var(--text-muted); height: 14px; margin-top: 3px; white-space: nowrap; }
+        .hora span { display: block; font-size: 11px; color: var(--text-muted); height: 14px; margin-top: 3px; white-space: nowrap; }
         .legenda { font-size: 12px; color: var(--text-muted); margin: 12px 0 0; }
 
         .como-pedem { display: grid; gap: 14px; }
@@ -183,6 +185,14 @@
             .dias li { grid-template-columns: 70px 1fr 28px; column-gap: 8px; }
             .periodos-analise { width: 100%; }
             .periodos-analise a { flex: 1; justify-content: center; padding: 0 6px; }
+        }
+        /* Celular pequeno: "Madrugada" não cabe na coluna, entra o nome curto (o leitor de tela lê o inteiro) */
+        @media (max-width: 400px) {
+            .mapa { border-spacing: 3px; font-size: 12px; }
+            .mapa th { padding: 2px 0; }
+            .faixa-curta { display: inline; }
+            .faixa-longa { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+            .mapa thead th small { font-size: 11px; letter-spacing: -0.2px; }
         }
     </style>
 </head>
@@ -292,7 +302,7 @@
                                 <tr>
                                     <th scope="col"><span class="so-leitor">Dia</span></th>
                                     <% analise.faixas.forEach(faixa => { %>
-                                        <th scope="col"><%= faixa.nome %><small><%= faixa.de %>h–<%= faixa.ate %>h</small></th>
+                                        <th scope="col"><span class="faixa-longa"><%= faixa.nome %></span><span class="faixa-curta" aria-hidden="true"><%= faixa.curto %></span><small><%= faixa.de %>h–<%= faixa.ate %>h</small></th>
                                     <% }) %>
                                 </tr>
                             </thead>

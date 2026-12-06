@@ -8,10 +8,10 @@ const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sáb
 // Ordem em que os dias aparecem na tela (semana começando na segunda)
 const ORDEM_DOS_DIAS = [1, 2, 3, 4, 5, 6, 0];
 const FAIXAS = [
-    { nome: 'Madrugada', de: 0, ate: 6 },
-    { nome: 'Manhã', de: 6, ate: 12 },
-    { nome: 'Tarde', de: 12, ate: 18 },
-    { nome: 'Noite', de: 18, ate: 24 }
+    { nome: 'Madrugada', curto: 'Madrug.', de: 0, ate: 6 },
+    { nome: 'Manhã', curto: 'Manhã', de: 6, ate: 12 },
+    { nome: 'Tarde', curto: 'Tarde', de: 12, ate: 18 },
+    { nome: 'Noite', curto: 'Noite', de: 18, ate: 24 }
 ];
 
 // Com poucos pedidos, um único cliente muda tudo. Abaixo disso a dica não aparece.

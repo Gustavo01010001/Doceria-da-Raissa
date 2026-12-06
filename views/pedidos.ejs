@@ -57,7 +57,7 @@
         .agenda { margin-bottom: 36px; }
         .agenda-dia + .agenda-dia { border-top: 1px solid var(--border-color); margin-top: 12px; padding-top: 12px; }
         .agenda-data { font-weight: 600; font-size: 14px; margin-bottom: 6px; }
-        .agenda-data small { color: var(--text-muted); font-weight: 500; margin-left: 6px; }
+        .agenda-data small { color: var(--text-muted); font-weight: 500; margin-left: 6px; font-size: 13px; }
         .agenda-pedido { font-size: 14px; color: var(--text-muted); padding: 3px 0; }
         .agenda-pedido strong { color: var(--text-main); font-weight: 600; }
 
@@ -174,8 +174,9 @@
 
         @media (max-width: 640px) {
             .container { margin: 24px auto; padding: 0 16px; }
-            .acoes form { flex: 1; }
-            .acoes .btn-action { width: 100%; justify-content: center; padding: 10px; }
+            /* Os botões dividem a linha; se não couberem, o último desce inteiro (sem quebrar o texto) */
+            .acoes form { flex: 1 1 auto; }
+            .acoes .btn-action { width: 100%; min-height: 44px; justify-content: center; padding: 10px 8px; white-space: nowrap; }
         }
     </style>
 </head>

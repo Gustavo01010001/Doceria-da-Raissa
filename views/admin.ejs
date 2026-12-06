@@ -142,7 +142,8 @@
         .badge.disponivel { background: var(--verde-bg); color: var(--verde-texto); }
         .badge.esgotado { background: var(--superficie-suave); color: var(--text-muted); }
         .badge.tipo { background: var(--rosa-suave); color: var(--rosa-texto); }
-        .produto-detalhes .preco { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; }
+        .produto-detalhes .preco { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+        .produto-detalhes .preco .badge { margin-left: 0; }
 
         .badge.sem-estoque { background: var(--danger-bg); color: var(--danger-text); }
 
@@ -183,9 +184,10 @@
             .page-header { flex-direction: column; align-items: stretch; gap: 20px; }
             .btn-primary { width: 100%; justify-content: center; padding: 12px; }
             .produto-item { flex-direction: column; align-items: stretch; gap: 16px; padding: 16px; }
-            .produto-acoes { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--border-color); padding-top: 16px; margin-top: 4px; }
-            .produto-acoes .btn-action { width: 100%; }
-            .btn-action { justify-content: center; padding: 10px; }
+            /* minmax(0, 1fr): as 3 colunas ficam do mesmo tamanho e nunca passam da borda do cartão */
+            .produto-acoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; border-top: 1px solid var(--border-color); padding-top: 16px; margin-top: 4px; }
+            .produto-acoes .btn-action { width: 100%; min-height: 44px; }
+            .btn-action { justify-content: center; padding: 10px 4px; gap: 4px; white-space: nowrap; }
             form { display: block; width: 100%; }
             .btn-action.delete { width: 100%; border-color: var(--danger-hover); background: var(--danger-bg); }
         }
@@ -221,7 +223,7 @@
                     <button type="submit" class="btn-primary"><i class="ph-bold ph-play"></i> Voltar a receber pedidos</button>
                 <% } else { %>
                     <input type="hidden" name="pausada" value="1">
-                    <input type="text" name="recado" maxlength="200" placeholder="Recado (opcional): Voltamos segunda!" aria-label="Recado para os clientes (opcional)">
+                    <input type="text" name="recado" maxlength="200" placeholder="Recado: Voltamos segunda!" aria-label="Recado para os clientes (opcional)">
                     <button type="submit" class="btn-primary"><i class="ph-bold ph-pause"></i> Pausar pedidos</button>
                 <% } %>
             </form>

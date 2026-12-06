@@ -178,7 +178,7 @@ input[type="text"], textarea { background-color: var(--card-bg); }
     background: #6d28d9;
     color: #ffffff;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     min-width: 20px;
     padding: 2px 6px;
@@ -444,3 +444,18 @@ input[type="text"], textarea { background-color: var(--card-bg); }
 :root[data-leve]::view-transition-group(*),
 :root[data-leve]::view-transition-old(*),
 :root[data-leve]::view-transition-new(*) { animation: none !important; }
+
+/* Botão "Escolher arquivo" da foto (Novo Produto / Editar): maior e com a cara do painel */
+input[type="file"]::file-selector-button {
+    min-height: 40px;
+    margin-right: 10px;
+    padding: 8px 14px;
+    border: 1px solid var(--borda-forte);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
