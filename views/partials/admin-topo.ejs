@@ -4,8 +4,9 @@
         Painel da Chef
     </div>
     <div class="topbar-links">
+        <button type="button" class="btn-ajuda-painel" data-ajuda-abrir hidden aria-label="Ajuda: como usar o painel"><i class="ph-bold ph-question"></i><span>Ajuda</span></button>
         <%- include('tema', { embutido: true }) %>
-        <a href="/" class="btn-link"><i class="ph ph-eye"></i> Ver Loja</a>
+        <a href="/" class="btn-link link-ver-loja"><i class="ph ph-eye"></i> <span>Ver Loja</span></a>
         <form action="/logout" method="POST" class="form-sair">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
             <button type="submit" class="btn-link"><i class="ph ph-sign-out"></i> Sair</button>
@@ -36,6 +37,7 @@
     </div>
 </div>
 <%- include('app-instalar', { tipo: 'painel' }) %>
+<%- include('ajuda', { tipo: 'painel', comeco: ativa }) %>
 
 <script nonce="<%= nonce %>">
     // Botões que pedem confirmação antes (ex: excluir doce, cancelar pedido): <form data-confirmar="...">

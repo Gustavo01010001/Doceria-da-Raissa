@@ -98,6 +98,17 @@ npm run dev            # mesmo, com nodemon (reinicia sozinho)
   Botão "Baixar app" na vitrine e convite no painel (`partials/app-instalar.ejs`): no celular aparece
   sempre; se o navegador não instalar sozinho, abre o passo a passo (iPhone, Android ou "abra no
   navegador" quando a cliente está dentro do Instagram/Facebook). No PC só quando dá pra instalar. Ícones em `public/app/` gerados por `npm run icones-app` (não editar à mão).
+- Análise das vendas (aba Vendas, `utils/analise.js`, só contas, sem mexer no banco): mais vendidos com
+  tendência (1ª x 2ª metade do período), dias da semana com o campeão de cada dia, mapa dia × período
+  do dia, pedidos por hora, como as clientes pedem e **dicas** (estoque acabando, campeão, melhor dia e
+  horário pra postar, combo de doces que saem juntos, doce em alta/queda, dia fraco, doce sem venda,
+  dia preferido das encomendas, cancelamentos). Períodos `?periodo=30|90|365|tudo`. Cada dica tem um
+  mínimo de pedidos pra não tirar conclusão de acaso. Dia e hora são do horário de Brasília (UTC-3).
+- Ajuda (tutorial): botão "?" na vitrine, no carrinho e no painel (`partials/ajuda.ejs`), janelinha com
+  passos (Voltar/Próximo, setas e arrastar o dedo). No painel abre no assunto da tela aberta. Bolinha
+  rosa no botão até abrir a primeira vez. **Mudou um botão de nome? Atualize o texto do tutorial.**
+- Ícones escolhidos em código fora das telas (dicas da análise, passos da ajuda) estão em
+  `ICONES_NO_CODIGO` no `scripts/gerar-icones.js`.
 - Servidor: em produção o Node escuta só em `127.0.0.1` (o Caddy fica na frente). A prévia do link
   usa `LOJA_URL` ou o endereço do DuckDNS, nunca o cabeçalho `Host`.
 

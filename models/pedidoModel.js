@@ -67,6 +67,22 @@ class Pedido {
         return linhas.map(converterLinha);
     }
 
+    // Todos os pedidos a partir de uma data (inclusive os cancelados, pra contar desistências), com o
+    // dia, o dia da semana (0 = domingo) e a hora já no horário de Brasília. Usado na Análise.
+    static async buscarParaAnalise(data) {
+        const db = await initDB();
+        const linhas = await db.all(
+            `SELECT *,
+                    date(criado_em, '-3 hours') AS dia,
+                    CAST(strftime('%w', criado_em, '-3 hours') AS INTEGER) AS semana,
+                    CAST(strftime('%H', criado_em, '-3 hours') AS INTEGER) AS hora
+             FROM pedidos
+             WHERE date(criado_em, '-3 hours') >= ?`,
+            [data]
+        );
+        return linhas.map(converterLinha);
+    }
+
     static async contarNovos() {
         const db = await initDB();
         const linha = await db.get("SELECT COUNT(*) AS total FROM pedidos WHERE status = 'novo'");

@@ -1,0 +1,145 @@
+<%#
+    Tutorial (botão de Ajuda): uma janelinha com passos, um de cada vez (Voltar / Próximo).
+    tipo: 'loja' (clientes) ou 'painel' (a chef). No painel, "comeco" diz em qual assunto abrir
+    (cardapio, pedidos ou vendas), pra já cair na ajuda da tela que ela está.
+    Qualquer botão com data-ajuda-abrir abre a janelinha.
+%>
+<%
+    const ajudaPainel = typeof tipo !== 'undefined' && tipo === 'painel';
+    const antecedencia = loja.antecedenciaEncomenda;
+    // Os textos levam negrito (HTML); o nome da loja vem do .env, então passa por aqui antes de entrar
+    const esc = (texto) => String(texto).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const passosAjuda = ajudaPainel ? [
+        { assunto: 'inicio', secao: 'Bem-vinda', icone: 'ph-hand-waving', titulo: 'Oi, chef! Esse é o seu painel',
+          texto: 'Por aqui você cuida de tudo: o <strong>Cardápio</strong> (os doces da loja), os <strong>Pedidos</strong> que chegam e as <strong>Vendas</strong>, com dicas pra vender mais. Use <strong>Próximo</strong> pra ver como funciona cada parte.' },
+        { assunto: 'cardapio', secao: 'Cardápio', icone: 'ph-plus-circle', titulo: 'Cadastrar um doce',
+          texto: 'Toque em <strong>Novo Produto</strong>. Coloque foto, nome, preço e escolha se é <strong>Pronta entrega</strong> (já está pronto) ou <strong>Encomenda</strong> (você faz sob pedido). A categoria (ex: Bolos) é opcional.' },
+        { assunto: 'cardapio', secao: 'Cardápio', icone: 'ph-package', titulo: 'Estoque',
+          texto: 'Na pronta entrega, coloque quantas unidades você tem. Cada pedido baixa o estoque sozinho e, quando chega a zero, o doce aparece como <strong>Esgotado</strong> na loja. Deixe vazio se não quiser controlar.' },
+        { assunto: 'cardapio', secao: 'Cardápio', icone: 'ph-pencil-simple', titulo: 'Editar, esgotar e excluir',
+          texto: '<strong>Esgotou</strong> esconde o doce da venda sem apagar (depois é só tocar em <strong>Voltou</strong>). <strong>Editar</strong> muda preço, foto e estoque. <strong>Excluir</strong> apaga de vez.' },
+        { assunto: 'cardapio', secao: 'Cardápio', icone: 'ph-pause-circle', titulo: 'Pausar a loja',
+          texto: 'Vai viajar ou está sem produção? Escreva um recado (ex: "Voltamos segunda!") e toque em <strong>Pausar pedidos</strong>. As clientes veem o recado e não conseguem pedir até você tocar em <strong>Voltar a receber pedidos</strong>.' },
+        { assunto: 'pedidos', secao: 'Pedidos', icone: 'ph-bell-ringing', titulo: 'Chegou pedido!',
+          texto: 'O número em cima de <strong>Pedidos</strong> mostra quantos pedidos novos chegaram (ele se atualiza sozinho). A cliente também te manda a mensagem do pedido no WhatsApp: é só conversar por lá e confirmar.' },
+        { assunto: 'pedidos', secao: 'Pedidos', icone: 'ph-arrows-clockwise', titulo: 'Andamento do pedido',
+          texto: 'Mude o pedido de <strong>Novo</strong> para <strong>Em preparo</strong> e depois <strong>Entregue</strong>. Se a cliente desistir, toque em <strong>Cancelado</strong>: o estoque volta sozinho e o pedido não entra nas vendas.' },
+        { assunto: 'pedidos', secao: 'Pedidos', icone: 'ph-calendar-heart', titulo: 'Encomendas por dia',
+          texto: 'Em <strong>Próximas encomendas</strong> aparecem as encomendas separadas por data, com o total de cada doce <strong>pra fazer</strong> naquele dia. Ótimo pra planejar a produção.' },
+        { assunto: 'vendas', secao: 'Vendas', icone: 'ph-chart-bar', titulo: 'Quanto entrou',
+          texto: 'Lá em cima ficam os totais de <strong>hoje</strong>, dos <strong>últimos 7 dias</strong> e do <strong>mês</strong>, com a média de cada pedido. Pedidos cancelados não entram na conta.' },
+        { assunto: 'vendas', secao: 'Vendas', icone: 'ph-sparkle', titulo: 'Análise e dicas',
+          texto: 'O painel estuda os seus pedidos e mostra os <strong>doces campeões</strong>, os <strong>dias e horários</strong> com mais pedidos e <strong>dicas</strong> (estoque acabando, ideia de combo, melhor hora pra postar). Escolha o período: 30 dias, 90 dias, 1 ano ou tudo.' },
+        { assunto: 'fim', secao: 'Dicas finais', icone: 'ph-device-mobile', titulo: 'Painel no celular',
+          texto: 'Instale o painel como app pra abrir os pedidos com um toque. O botão de <strong>tema</strong> (lua/sol) troca entre claro e escuro. Esqueceu a senha ou algo deu errado? Fale com o Gustavo.' }
+    ] : [
+        { secao: 'Bem-vinda', icone: 'ph-hand-waving', titulo: 'Bem-vinda à ' + loja.nome + '!',
+          texto: 'Aqui você escolhe seus doces e manda o pedido direto pro WhatsApp da loja. É rapidinho, olha só.' },
+        { secao: 'Cardápio', icone: 'ph-storefront', titulo: 'Pronta entrega ou encomenda',
+          texto: 'Em <strong>Pronta entrega</strong> estão os doces que já estão prontos. Em <strong>Encomendas</strong>, os que a chef faz especialmente pra você, com pelo menos <strong>' + antecedencia + ' ' + (antecedencia === 1 ? 'dia' : 'dias') + '</strong> de antecedência.' },
+        { secao: 'Cardápio', icone: 'ph-shopping-cart-simple', titulo: 'Coloque no carrinho',
+          texto: 'Toque em <strong>Adicionar</strong> no doce que você quiser. Embaixo da tela aparece o total; quando terminar, toque em <strong>Ver carrinho</strong>.' },
+        { secao: 'Carrinho', icone: 'ph-list-checks', titulo: 'Confira seu pedido',
+          texto: 'No carrinho, use <strong>+</strong> e <strong>−</strong> pra mudar a quantidade. Depois coloque seu nome, escolha <strong>Retirar</strong> ou <strong>Entrega</strong>, a forma de pagamento e, se for encomenda, o dia. No Pix, a chave aparece pra copiar.' },
+        { secao: 'Carrinho', icone: 'ph-whatsapp-logo', titulo: 'Envie pelo WhatsApp',
+          texto: 'Toque em <strong>Enviar pedido pelo WhatsApp</strong>. A mensagem já vai prontinha: é só apertar enviar lá no WhatsApp. A chef responde por lá pra confirmar.' },
+        { secao: 'Dica', icone: 'ph-device-mobile', titulo: 'Tenha a loja no celular',
+          texto: 'Toque em <strong>Baixar app</strong> no topo da loja e a ' + esc(loja.nome) + ' fica na tela do seu celular, pertinho dos seus apps.' }
+    ];
+    // Na tela principal (Cardápio) começa pelas boas-vindas; nas outras, direto no assunto da tela
+    const assuntoInicial = ajudaPainel && typeof comeco !== 'undefined' && comeco !== 'cardapio' ? comeco : null;
+    let passoInicial = assuntoInicial ? passosAjuda.findIndex(passo => passo.assunto === assuntoInicial) : 0;
+    if (passoInicial < 0) passoInicial = 0;
+%>
+<dialog class="ajuda" id="ajuda" aria-label="<%= ajudaPainel ? 'Ajuda do painel' : 'Como fazer seu pedido' %>" data-passo-inicial="<%= passoInicial %>" data-chave="<%= ajudaPainel ? 'painel' : 'loja' %>">
+    <div class="ajuda-cabeca">
+        <span class="ajuda-secao" id="ajuda-secao"><%= passosAjuda[passoInicial].secao %></span>
+        <button type="button" class="ajuda-fechar" data-ajuda-fechar aria-label="Fechar ajuda"><i class="ph-bold ph-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="ajuda-passos" aria-live="polite">
+        <% passosAjuda.forEach((passo, numero) => { %>
+            <section class="ajuda-passo" data-secao="<%= passo.secao %>" <%= numero === passoInicial ? '' : 'hidden' %>>
+                <div class="ajuda-icone"><i class="ph-bold <%= passo.icone %>" aria-hidden="true"></i></div>
+                <h2><%= passo.titulo %></h2>
+                <p><%- passo.texto %></p>
+            </section>
+        <% }) %>
+    </div>
+    <div class="ajuda-pontos" aria-hidden="true">
+        <% passosAjuda.forEach((passo, numero) => { %><span class="<%= numero === passoInicial ? 'ativo' : '' %>"></span><% }) %>
+    </div>
+    <div class="ajuda-botoes">
+        <button type="button" class="ajuda-voltar" data-ajuda-voltar>Voltar</button>
+        <span class="ajuda-contador" id="ajuda-contador"><%= passoInicial + 1 %> de <%= passosAjuda.length %></span>
+        <button type="button" class="ajuda-proximo" data-ajuda-proximo>Próximo</button>
+    </div>
+</dialog>
+<script nonce="<%= nonce %>">
+    (function () {
+        const janela = document.getElementById('ajuda');
+        if (!janela || !janela.showModal) return; // navegador muito antigo: sem tutorial
+        const passos = [...janela.querySelectorAll('.ajuda-passo')];
+        const pontos = [...janela.querySelectorAll('.ajuda-pontos span')];
+        const secao = document.getElementById('ajuda-secao');
+        const contador = document.getElementById('ajuda-contador');
+        const voltar = janela.querySelector('[data-ajuda-voltar]');
+        const proximo = janela.querySelector('[data-ajuda-proximo]');
+        const inicial = Number(janela.dataset.passoInicial) || 0;
+        const chaveVista = 'ajuda-vista-' + janela.dataset.chave;
+        let atual = inicial;
+
+        function mostrar(numero, direcao) {
+            atual = Math.max(0, Math.min(passos.length - 1, numero));
+            passos.forEach((passo, i) => {
+                passo.hidden = i !== atual;
+                passo.classList.remove('vem-da-direita', 'vem-da-esquerda');
+            });
+            if (direcao) passos[atual].classList.add(direcao > 0 ? 'vem-da-direita' : 'vem-da-esquerda');
+            pontos.forEach((ponto, i) => ponto.classList.toggle('ativo', i === atual));
+            secao.textContent = passos[atual].dataset.secao;
+            contador.textContent = `${atual + 1} de ${passos.length}`;
+            voltar.disabled = atual === 0;
+            proximo.textContent = atual === passos.length - 1 ? 'Entendi!' : 'Próximo';
+        }
+
+        function abrir() {
+            mostrar(inicial);
+            janela.showModal();
+            proximo.focus();
+            // Some a bolinha de "novidade" do botão depois da primeira vez
+            try { localStorage.setItem(chaveVista, 'sim'); } catch (erro) {}
+            document.querySelectorAll('[data-ajuda-abrir]').forEach(botao => botao.classList.remove('novidade'));
+        }
+
+        document.querySelectorAll('[data-ajuda-abrir]').forEach(botao => {
+            botao.hidden = false; // sem JavaScript o botão não funcionaria, então só aparece com ele
+            botao.addEventListener('click', abrir);
+            try { if (!localStorage.getItem(chaveVista)) botao.classList.add('novidade'); } catch (erro) {}
+        });
+
+        voltar.addEventListener('click', () => mostrar(atual - 1, -1));
+        proximo.addEventListener('click', () => {
+            if (atual === passos.length - 1) janela.close();
+            else mostrar(atual + 1, 1);
+        });
+        janela.querySelector('[data-ajuda-fechar]').addEventListener('click', () => janela.close());
+        // Toque fora da janelinha fecha
+        janela.addEventListener('click', (evento) => { if (evento.target === janela) janela.close(); });
+        // Setinhas do teclado passam os passos
+        janela.addEventListener('keydown', (evento) => {
+            if (evento.key === 'ArrowRight') mostrar(atual + 1, 1);
+            if (evento.key === 'ArrowLeft') mostrar(atual - 1, -1);
+        });
+        // No celular, arrastar o dedo pro lado também passa
+        let inicioDoToque = null;
+        janela.addEventListener('touchstart', (evento) => { inicioDoToque = evento.touches[0].clientX; }, { passive: true });
+        janela.addEventListener('touchend', (evento) => {
+            if (inicioDoToque === null) return;
+            const distancia = evento.changedTouches[0].clientX - inicioDoToque;
+            inicioDoToque = null;
+            if (Math.abs(distancia) > 50) mostrar(atual + (distancia < 0 ? 1 : -1), distancia < 0 ? 1 : -1);
+        });
+
+        mostrar(inicial);
+    })();
+</script>

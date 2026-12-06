@@ -10,6 +10,7 @@
         <div class="container">
             <a href="/" class="btn-icone" aria-label="Voltar ao cardápio"><i class="ph-bold ph-arrow-left"></i></a>
             <h1>Seu carrinho</h1>
+            <button type="button" class="btn-icone btn-ajuda-carrinho" data-ajuda-abrir hidden aria-label="Ajuda: como fazer seu pedido"><i class="ph-bold ph-question"></i></button>
         </div>
     </header>
 
@@ -501,5 +502,6 @@
         }
     </script>
 
+    <%- include('partials/ajuda', { tipo: 'loja' }) %>
 </body>
 </html>

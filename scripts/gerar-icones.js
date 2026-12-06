@@ -10,6 +10,15 @@ const PASTA_VIEWS = path.join(__dirname, '../views');
 const ARQUIVO_CSS = path.join(__dirname, '../public/css/icones.css');
 const ORIGEM = 'https://unpkg.com/@phosphor-icons/core@2.1.1/assets';
 
+// Arquivos de código (fora das telas) que escolhem ícones, e o peso com que a tela mostra eles.
+// Ex: as dicas da Análise (utils/analise.js) aparecem com class="ph-bold <%= dica.icone %>".
+// (Na tela isso vale pros nomes que já aparecem com outro peso: a regra automática pula esses.)
+const ICONES_NO_CODIGO = [
+    { arquivo: path.join(__dirname, '../utils/analise.js'), peso: 'ph-bold' },
+    // Passos do tutorial (class="ph-bold <%= passo.icone %>")
+    { arquivo: path.join(PASTA_VIEWS, 'partials/ajuda.ejs'), peso: 'ph-bold' }
+];
+
 // Classe do peso -> pasta e final do nome do arquivo na coleção
 const PESOS = {
     'ph': { pasta: 'regular', final: '' },
@@ -44,6 +53,13 @@ function iconesUsados() {
     for (const [, nome] of texto.matchAll(/['"`](ph-[a-z0-9-]+)['"`]/g)) {
         if (PESOS[nome] || nomesComPeso.has(nome)) continue;
         for (const peso of pesosDinamicos) usados.add(`${peso} ${nome}`);
+    }
+
+    for (const { arquivo, peso } of ICONES_NO_CODIGO) {
+        if (!fs.existsSync(arquivo)) continue;
+        for (const [, nome] of fs.readFileSync(arquivo, 'utf8').matchAll(/['"`](ph-[a-z0-9-]+)['"`]/g)) {
+            usados.add(`${peso} ${nome}`);
+        }
     }
 
     return [...usados].sort();

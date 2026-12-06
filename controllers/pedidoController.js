@@ -1,6 +1,10 @@
 const Pedido = require('../models/pedidoModel');
 const Produto = require('../models/produtoModel');
 const { dataDaquiA } = require('../utils/formatar');
+const { analisarVendas } = require('../utils/analise');
+
+// Períodos que a chef pode escolher na Análise (dias; null = desde o primeiro pedido)
+const PERIODOS = { '30': 30, '90': 90, '365': 365, tudo: null };
 
 // Soma as quantidades por doce: [{ nome, quantidade, total }], do que mais saiu pro que menos saiu.
 // Usa Map (e não um objeto comum): assim um doce com nome estranho, tipo "__proto__", entra na
@@ -125,15 +129,22 @@ class PedidoController {
         const inicioDoMes = hoje.slice(0, 8) + '01';
         try {
             // Busca desde o que vier antes (o mês pode ter começado depois dos últimos 7 dias, ou antes)
-            const pedidos = await Pedido.buscarVendasDesde(inicioDaSemana < inicioDoMes ? inicioDaSemana : inicioDoMes);
-            const doMes = pedidos.filter(pedido => pedido.dia >= inicioDoMes);
+            // Análise: últimos 30 dias, a não ser que a chef escolha outro período
+            const periodo = Object.hasOwn(PERIODOS, req.query.periodo) ? req.query.periodo : '30';
+            const dias = PERIODOS[periodo];
+            const [pedidos, paraAnalise, produtos] = await Promise.all([
+                Pedido.buscarVendasDesde(inicioDaSemana < inicioDoMes ? inicioDaSemana : inicioDoMes),
+                Pedido.buscarParaAnalise(dias ? dataDaquiA(-(dias - 1)) : '0000-00-00'),
+                Produto.buscarTodos()
+            ]);
 
             res.render('vendas', {
                 hoje: resumir(pedidos.filter(pedido => pedido.dia === hoje)),
                 semana: resumir(pedidos.filter(pedido => pedido.dia >= inicioDaSemana)),
-                mes: resumir(doMes),
-                maisVendidos: somarItens(doMes.flatMap(pedido => pedido.itens)).slice(0, 10),
-                nomeDoMes: new Date(hoje + 'T12:00:00Z').toLocaleDateString('pt-BR', { month: 'long', timeZone: 'UTC' })
+                mes: resumir(pedidos.filter(pedido => pedido.dia >= inicioDoMes)),
+                nomeDoMes: new Date(hoje + 'T12:00:00Z').toLocaleDateString('pt-BR', { month: 'long', timeZone: 'UTC' }),
+                periodo,
+                analise: analisarVendas({ pedidos: paraAnalise, produtos, dias, hoje })
             });
         } catch (error) {
             console.error(error);
