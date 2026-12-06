@@ -259,7 +259,7 @@ function analisarVendas({ pedidos, produtos, dias, hoje }) {
             const antes = (janela.de + 23) % 24;
             dicas.push({
                 tipo: 'ideia', icone: 'ph-clock',
-                titulo: `Mais pedidos na ${melhorDia.nome.toLowerCase()} e das ${horario(janela.de)} às ${horario(janela.ate)}`,
+                titulo: `Mais pedidos ${melhorDia.numero === 0 || melhorDia.numero === 6 ? 'no' : 'na'} ${melhorDia.nome.toLowerCase()} e das ${horario(janela.de)} às ${horario(janela.ate)}`,
                 texto: `${melhorDia.nome} é o dia mais forte (${melhorDia.pedidos} ${melhorDia.pedidos === 1 ? 'pedido' : 'pedidos'}).`
                     + (janelaDoDia && !mesmoHorario ? ` Nesse dia, o pico é das ${horario(janelaDoDia.de)} às ${horario(janelaDoDia.ate)}.` : '')
                     + ` Poste no Instagram uma horinha antes ${janelaDoDia && !mesmoHorario ? 'desses horários' : `(lá pelas ${horario(antes)})`} e deixe a pronta entrega abastecida.`

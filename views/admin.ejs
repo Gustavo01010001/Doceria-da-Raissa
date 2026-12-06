@@ -264,7 +264,7 @@
                                     <% } %>
                                     <span class="badge tipo"><%= produto.tipo === 'encomenda' ? 'Encomenda' : 'Pronta entrega' %></span>
                                     <% if (produto.tipo !== 'encomenda' && produto.estoque !== null) { %>
-                                        <span class="badge <%= produto.estoque > 0 ? 'esgotado' : 'sem-estoque' %>"><%= produto.estoque > 0 ? 'Estoque: ' + produto.estoque : 'Sem estoque' %></span>
+                                        <span class="badge badge-estoque <%= produto.estoque > 0 ? 'esgotado' : 'sem-estoque' %>"><%= produto.estoque > 0 ? 'Estoque: ' + produto.estoque : 'Sem estoque' %></span>
                                     <% } %>
                                     <% if (produto.categoria) { %>
                                         <span class="badge esgotado"><%= produto.categoria %></span>

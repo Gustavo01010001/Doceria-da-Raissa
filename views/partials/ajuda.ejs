@@ -1,53 +1,87 @@
 <%#
     Tutorial (botão de Ajuda): uma janelinha com passos, um de cada vez (Voltar / Próximo).
-    tipo: 'loja' (clientes) ou 'painel' (a chef). No painel, "comeco" diz em qual assunto abrir
-    (cardapio, pedidos ou vendas), pra já cair na ajuda da tela que ela está.
+    Cada passo pode apontar um lugar da tela ("alvo", um seletor CSS): a tela escurece, só aquele
+    lugar fica aceso e a janelinha vai pra cima ou pra baixo pra não tampar. Vários seletores com "|"
+    = tenta um, se não achar (ou estiver escondido) tenta o próximo. Sem alvo, a janelinha fica no meio.
+    No painel, "tela" diz em que página o passo fica: o Próximo/Voltar muda de página e continua lá.
+    tipo: 'loja' (clientes) ou 'painel' (a chef). "comeco" diz em qual assunto abrir (no painel:
+    cardapio, pedidos ou vendas; na loja: carrinho), pra já cair na ajuda da tela que a pessoa está.
     Qualquer botão com data-ajuda-abrir abre a janelinha.
+    Mudou o nome ou a classe de um botão que aparece aqui? Atualize o texto e o alvo do passo.
 %>
 <%
     const ajudaPainel = typeof tipo !== 'undefined' && tipo === 'painel';
     const antecedencia = loja.antecedenciaEncomenda;
+    const textoAntecedencia = antecedencia + ' ' + (antecedencia === 1 ? 'dia' : 'dias');
     // Os textos levam negrito (HTML); o nome da loja vem do .env, então passa por aqui antes de entrar
     const esc = (texto) => String(texto).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const passosAjuda = ajudaPainel ? [
         { assunto: 'inicio', secao: 'Bem-vinda', icone: 'ph-hand-waving', titulo: 'Oi, chef! Esse é o seu painel',
-          texto: 'Por aqui você cuida de tudo: o <strong>Cardápio</strong> (os doces da loja), os <strong>Pedidos</strong> que chegam e as <strong>Vendas</strong>, com dicas pra vender mais. Use <strong>Próximo</strong> pra ver como funciona cada parte.' },
+          alvo: '.abas-painel',
+          texto: 'Por essas abas você cuida de tudo: o <strong>Cardápio</strong> (os doces da loja), os <strong>Pedidos</strong> que chegam e as <strong>Vendas</strong>, com dicas pra vender mais. Toque em <strong>Próximo</strong> que eu te mostro cada parte.' },
         { assunto: 'cardapio', secao: 'Cardápio', icone: 'ph-plus-circle', titulo: 'Cadastrar um doce',
+          tela: '/admin', alvo: '.page-header .btn-primary',
           texto: 'Toque em <strong>Novo Produto</strong>. Coloque foto, nome, preço e escolha se é <strong>Pronta entrega</strong> (já está pronto) ou <strong>Encomenda</strong> (você faz sob pedido). A categoria (ex: Bolos) é opcional.' },
         { assunto: 'cardapio', secao: 'Cardápio', icone: 'ph-package', titulo: 'Estoque',
-          texto: 'Na pronta entrega, coloque quantas unidades você tem. Cada pedido baixa o estoque sozinho e, quando chega a zero, o doce aparece como <strong>Esgotado</strong> na loja. Deixe vazio se não quiser controlar.' },
+          tela: '/admin', alvo: '.badge-estoque|.produto-item .produto-detalhes',
+          texto: 'Na pronta entrega, você diz quantas unidades tem e o número aparece aqui. Cada pedido baixa o estoque sozinho e, quando chega a zero, o doce aparece como <strong>Esgotado</strong> na loja. Deixe vazio se não quiser controlar.' },
         { assunto: 'cardapio', secao: 'Cardápio', icone: 'ph-pencil-simple', titulo: 'Editar, esgotar e excluir',
+          tela: '/admin', alvo: '.produto-acoes',
           texto: '<strong>Esgotou</strong> esconde o doce da venda sem apagar (depois é só tocar em <strong>Voltou</strong>). <strong>Editar</strong> muda preço, foto e estoque. <strong>Excluir</strong> apaga de vez.' },
         { assunto: 'cardapio', secao: 'Cardápio', icone: 'ph-pause-circle', titulo: 'Pausar a loja',
+          tela: '/admin', alvo: '.pausa',
           texto: 'Vai viajar ou está sem produção? Escreva um recado (ex: "Voltamos segunda!") e toque em <strong>Pausar pedidos</strong>. As clientes veem o recado e não conseguem pedir até você tocar em <strong>Voltar a receber pedidos</strong>.' },
         { assunto: 'pedidos', secao: 'Pedidos', icone: 'ph-bell-ringing', titulo: 'Chegou pedido!',
-          texto: 'O número em cima de <strong>Pedidos</strong> mostra quantos pedidos novos chegaram (ele se atualiza sozinho). A cliente também te manda a mensagem do pedido no WhatsApp: é só conversar por lá e confirmar.' },
+          alvo: '.abas-painel a[href="/admin/pedidos"]',
+          texto: 'Quando chega pedido novo, aparece um número aqui em <strong>Pedidos</strong> (ele se atualiza sozinho). A cliente também te manda a mensagem do pedido no WhatsApp: é só conversar por lá e confirmar.' },
         { assunto: 'pedidos', secao: 'Pedidos', icone: 'ph-arrows-clockwise', titulo: 'Andamento do pedido',
-          texto: 'Mude o pedido de <strong>Novo</strong> para <strong>Em preparo</strong> e depois <strong>Entregue</strong>. Se a cliente desistir, toque em <strong>Cancelado</strong>: o estoque volta sozinho e o pedido não entra nas vendas.' },
+          tela: '/admin/pedidos', alvo: '.lista-pedidos .acoes|.lista-pedidos',
+          texto: 'Em cada pedido, use esses botões pra mudar de <strong>Novo</strong> para <strong>Em preparo</strong> e depois <strong>Entregue</strong>. Se a cliente desistir, toque em <strong>Cancelar</strong>: o estoque volta sozinho e o pedido não entra nas vendas.' },
         { assunto: 'pedidos', secao: 'Pedidos', icone: 'ph-calendar-heart', titulo: 'Encomendas por dia',
+          tela: '/admin/pedidos', alvo: '.agenda',
           texto: 'Em <strong>Próximas encomendas</strong> aparecem as encomendas separadas por data, com o total de cada doce <strong>pra fazer</strong> naquele dia. Ótimo pra planejar a produção.' },
         { assunto: 'vendas', secao: 'Vendas', icone: 'ph-chart-bar', titulo: 'Quanto entrou',
-          texto: 'Lá em cima ficam os totais de <strong>hoje</strong>, dos <strong>últimos 7 dias</strong> e do <strong>mês</strong>, com a média de cada pedido. Pedidos cancelados não entram na conta.' },
-        { assunto: 'vendas', secao: 'Vendas', icone: 'ph-sparkle', titulo: 'Análise e dicas',
-          texto: 'O painel estuda os seus pedidos e mostra os <strong>doces campeões</strong>, os <strong>dias e horários</strong> com mais pedidos e <strong>dicas</strong> (estoque acabando, ideia de combo, melhor hora pra postar). Escolha o período: 30 dias, 90 dias, 1 ano ou tudo.' },
-        { assunto: 'fim', secao: 'Dicas finais', icone: 'ph-device-mobile', titulo: 'Painel no celular',
-          texto: 'Instale o painel como app pra abrir os pedidos com um toque. O botão de <strong>tema</strong> (lua/sol) troca entre claro e escuro. Esqueceu a senha ou algo deu errado? Fale com o Gustavo.' }
+          tela: '/admin/vendas', alvo: '.periodos',
+          texto: 'Aqui ficam os totais de <strong>hoje</strong>, dos <strong>últimos 7 dias</strong> e do <strong>mês</strong>, com a média de cada pedido. Pedidos cancelados não entram na conta.' },
+        { assunto: 'vendas', secao: 'Vendas', icone: 'ph-sparkle', titulo: 'Análise das vendas',
+          tela: '/admin/vendas', alvo: '.analise-topo',
+          texto: 'O painel estuda os seus pedidos. Escolha o período aqui: <strong>30 dias</strong>, <strong>90 dias</strong>, <strong>1 ano</strong> ou <strong>tudo</strong>. Mais embaixo aparecem os <strong>doces campeões</strong> e os <strong>dias e horários</strong> com mais pedidos.' },
+        { assunto: 'vendas', secao: 'Vendas', icone: 'ph-lightbulb', titulo: 'Dicas pra vender mais',
+          tela: '/admin/vendas', alvo: '.dicas',
+          texto: 'As dicas mudam conforme os pedidos: estoque acabando, ideia de combo, melhor dia e horário pra postar e mais. Quanto mais pedidos, mais dicas aparecem.' },
+        { assunto: 'fim', secao: 'Dicas finais', icone: 'ph-question', titulo: 'Quer ver de novo?',
+          alvo: '.btn-ajuda-painel',
+          texto: 'É só tocar em <strong>Ajuda</strong>. O botão da <strong>lua/sol</strong> troca entre claro e escuro, e dá pra instalar o painel como app no celular. Esqueceu a senha ou algo deu errado? Fale com o Gustavo.' }
     ] : [
         { secao: 'Bem-vinda', icone: 'ph-hand-waving', titulo: 'Bem-vinda à ' + loja.nome + '!',
-          texto: 'Aqui você escolhe seus doces e manda o pedido direto pro WhatsApp da loja. É rapidinho, olha só.' },
+          texto: 'Aqui você escolhe seus doces e manda o pedido direto pro WhatsApp da loja. É rapidinho: vou te mostrar onde fica cada coisa.' },
         { secao: 'Cardápio', icone: 'ph-storefront', titulo: 'Pronta entrega ou encomenda',
-          texto: 'Em <strong>Pronta entrega</strong> estão os doces que já estão prontos. Em <strong>Encomendas</strong>, os que a chef faz especialmente pra você, com pelo menos <strong>' + antecedencia + ' ' + (antecedencia === 1 ? 'dia' : 'dias') + '</strong> de antecedência.' },
+          alvo: '.abas',
+          texto: 'Em <strong>Pronta entrega</strong> estão os doces que já estão prontos. Em <strong>Encomendas</strong>, os que a chef faz especialmente pra você, com pelo menos <strong>' + textoAntecedencia + '</strong> de antecedência.' },
         { secao: 'Cardápio', icone: 'ph-shopping-cart-simple', titulo: 'Coloque no carrinho',
-          texto: 'Toque em <strong>Adicionar</strong> no doce que você quiser. Embaixo da tela aparece o total; quando terminar, toque em <strong>Ver carrinho</strong>.' },
-        { secao: 'Carrinho', icone: 'ph-list-checks', titulo: 'Confira seu pedido',
-          texto: 'No carrinho, use <strong>+</strong> e <strong>−</strong> pra mudar a quantidade. Depois coloque seu nome, escolha <strong>Retirar</strong> ou <strong>Entrega</strong>, a forma de pagamento e, se for encomenda, o dia. No Pix, a chave aparece pra copiar.' },
+          alvo: '.painel-aba:not([hidden]) .btn-comprar:not([disabled])|.painel-aba:not([hidden]) .produto-card',
+          texto: 'Toque em <strong>Adicionar</strong> (ou <strong>Encomendar</strong>) no doce que você quiser. Pode pegar quantos quiser.' },
+        { secao: 'Cardápio', icone: 'ph-basket', titulo: 'Seu carrinho',
+          alvo: '#barra-carrinho',
+          texto: 'Embaixo da tela aparece quantos doces você pegou e o total. Quando terminar, toque em <strong>Ver carrinho</strong>.' },
+        { assunto: 'carrinho', secao: 'Carrinho', icone: 'ph-list-checks', titulo: 'Confira os doces',
+          alvo: '#caixa-pedido',
+          texto: 'No carrinho, use <strong>+</strong> e <strong>−</strong> pra mudar a quantidade, ou <strong>Remover</strong> pra tirar um doce.' },
+        { secao: 'Carrinho', icone: 'ph-user', titulo: 'Seus dados',
+          alvo: '[aria-labelledby="titulo-dados"]',
+          texto: 'Coloque seu nome e escolha <strong>Retirar</strong> ou <strong>Entrega</strong>. Se tiver encomenda, escolha o dia (pelo menos <strong>' + textoAntecedencia + '</strong> depois de hoje).' },
+        { secao: 'Carrinho', icone: 'ph-wallet', titulo: 'Pagamento',
+          alvo: '[aria-labelledby="titulo-pagamento"]',
+          texto: 'Escolha como vai pagar. No <strong>Pix</strong>, a chave aparece aqui pra copiar.' },
         { secao: 'Carrinho', icone: 'ph-whatsapp-logo', titulo: 'Envie pelo WhatsApp',
+          alvo: '.envio .btn-whatsapp',
           texto: 'Toque em <strong>Enviar pedido pelo WhatsApp</strong>. A mensagem já vai prontinha: é só apertar enviar lá no WhatsApp. A chef responde por lá pra confirmar.' },
         { secao: 'Dica', icone: 'ph-device-mobile', titulo: 'Tenha a loja no celular',
+          alvo: '.link-app',
           texto: 'Toque em <strong>Baixar app</strong> no topo da loja e a ' + esc(loja.nome) + ' fica na tela do seu celular, pertinho dos seus apps.' }
     ];
-    // Na tela principal (Cardápio) começa pelas boas-vindas; nas outras, direto no assunto da tela
-    const assuntoInicial = ajudaPainel && typeof comeco !== 'undefined' && comeco !== 'cardapio' ? comeco : null;
+    // Na tela principal (Cardápio / vitrine) começa do começo; nas outras, direto no assunto da tela
+    const assuntoInicial = typeof comeco !== 'undefined' && comeco !== 'cardapio' ? comeco : null;
     let passoInicial = assuntoInicial ? passosAjuda.findIndex(passo => passo.assunto === assuntoInicial) : 0;
     if (passoInicial < 0) passoInicial = 0;
 %>
@@ -58,7 +92,7 @@
     </div>
     <div class="ajuda-passos" aria-live="polite">
         <% passosAjuda.forEach((passo, numero) => { %>
-            <section class="ajuda-passo" data-secao="<%= passo.secao %>" <%= numero === passoInicial ? '' : 'hidden' %>>
+            <section class="ajuda-passo" data-secao="<%= passo.secao %>" data-alvo="<%= passo.alvo || '' %>" data-tela="<%= passo.tela || '' %>" <%= numero === passoInicial ? '' : 'hidden' %>>
                 <div class="ajuda-icone"><i class="ph-bold <%= passo.icone %>" aria-hidden="true"></i></div>
                 <h2><%= passo.titulo %></h2>
                 <p><%- passo.texto %></p>
@@ -85,11 +119,134 @@
         const voltar = janela.querySelector('[data-ajuda-voltar]');
         const proximo = janela.querySelector('[data-ajuda-proximo]');
         const inicial = Number(janela.dataset.passoInicial) || 0;
-        const chaveVista = 'ajuda-vista-' + janela.dataset.chave;
+        const chave = janela.dataset.chave;
+        const chaveVista = 'ajuda-vista-' + chave;
+        const CHAVE_CONTINUAR = 'ajuda-continuar';
+        const FOLGA = 8;          // espaço entre o destaque e o lugar destacado
+        const TOPO_LIVRE = 64;    // não deixar o lugar destacado embaixo da barra fixa do topo
         let atual = inicial;
 
-        function mostrar(numero, direcao) {
-            atual = Math.max(0, Math.min(passos.length - 1, numero));
+        // O "holofote": um retângulo aceso com o resto da tela escurecido em volta (sombra gigante).
+        // Fica fora da janelinha, por baixo dela, pra não escurecer a própria janelinha.
+        const foco = document.createElement('div');
+        foco.className = 'ajuda-foco';
+        foco.hidden = true;
+        foco.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(foco);
+
+        function visivel(elemento) {
+            const caixa = elemento.getBoundingClientRect();
+            return caixa.width > 0 && caixa.height > 0 && getComputedStyle(elemento).visibility !== 'hidden';
+        }
+
+        // "a|b": o primeiro "a" que estiver aparecendo; se não tiver nenhum, o primeiro "b"
+        function acharAlvo(texto) {
+            if (!texto) return null;
+            for (const seletor of texto.split('|')) {
+                for (const elemento of document.querySelectorAll(seletor)) {
+                    if (!janela.contains(elemento) && visivel(elemento)) return elemento;
+                }
+            }
+            return null;
+        }
+
+        // Faixa da tela que a janelinha não tampa (ela fica colada embaixo ou em cima)
+        function faixaLivre(lado) {
+            const estilo = getComputedStyle(janela);
+            if (lado === 'no-pe') return { de: 0, ate: innerHeight - janela.offsetHeight - parseFloat(estilo.marginBottom) };
+            return { de: janela.offsetHeight + parseFloat(estilo.marginTop), ate: innerHeight };
+        }
+
+        function colocarNoLado(lado) {
+            janela.classList.toggle('no-pe', lado === 'no-pe');
+            janela.classList.toggle('no-topo', lado === 'no-topo');
+        }
+
+        // Rola a página pra deixar o lugar destacado no meio da faixa livre
+        function rolarPara(alvo, faixa) {
+            const caixa = alvo.getBoundingClientRect();
+            const de = Math.max(faixa.de, TOPO_LIVRE) + FOLGA;
+            const ate = faixa.ate - FOLGA * 2;
+            const desejado = caixa.height <= ate - de ? (de + ate) / 2 - caixa.height / 2 : de;
+            const diferenca = caixa.top - desejado;
+            if (Math.abs(diferenca) > 1) window.scrollTo({ top: scrollY + diferenca, behavior: 'instant' });
+        }
+
+        // Quanto do lugar destacado dá pra ver na faixa livre
+        function quantoAparece(alvo, faixa) {
+            const caixa = alvo.getBoundingClientRect();
+            return Math.max(0, Math.min(caixa.bottom, faixa.ate) - Math.max(caixa.top, faixa.de));
+        }
+
+        function desenharFoco(alvo) {
+            const lado = janela.classList.contains('no-topo') ? 'no-topo' : 'no-pe';
+            const faixa = faixaLivre(lado);
+            const caixa = alvo.getBoundingClientRect();
+            const topo = Math.max(caixa.top - FOLGA, faixa.de + 4);
+            const baixo = Math.min(caixa.bottom + FOLGA, faixa.ate - 4);
+            const esquerda = Math.max(caixa.left - FOLGA, 4);
+            const direita = Math.min(caixa.right + FOLGA, innerWidth - 4);
+            // Saiu da tela (a pessoa rolou): escurece tudo, sem buraco
+            if (baixo - topo < 12 || direita - esquerda < 12) {
+                foco.classList.add('fora');
+                return;
+            }
+            foco.classList.remove('fora');
+            foco.style.transform = `translate(${esquerda}px, ${topo}px)`;
+            foco.style.width = `${direita - esquerda}px`;
+            foco.style.height = `${baixo - topo}px`;
+        }
+
+        let alvoAtual = null;
+
+        function apontar(rolar) {
+            const focoEstavaEscondido = foco.hidden;
+            alvoAtual = janela.open ? acharAlvo(passos[atual].dataset.alvo) : null;
+            janela.classList.toggle('com-alvo', Boolean(alvoAtual));
+            foco.hidden = !alvoAtual;
+            if (!alvoAtual) {
+                colocarNoLado(null);
+                return;
+            }
+            if (rolar) {
+                // Tenta com a janelinha embaixo; se tampar o lugar, tenta em cima; fica com o que mostrar mais
+                let melhor = null;
+                for (const lado of ['no-pe', 'no-topo']) {
+                    colocarNoLado(lado);
+                    rolarPara(alvoAtual, faixaLivre(lado));
+                    const aparece = quantoAparece(alvoAtual, faixaLivre(lado));
+                    const inteiro = aparece >= Math.min(alvoAtual.getBoundingClientRect().height, faixaLivre(lado).ate - faixaLivre(lado).de) - 1;
+                    if (!melhor || aparece > melhor.aparece) melhor = { lado, aparece, rolagem: scrollY };
+                    if (inteiro) break;
+                }
+                colocarNoLado(melhor.lado);
+                if (Math.abs(scrollY - melhor.rolagem) > 1) window.scrollTo({ top: melhor.rolagem, behavior: 'instant' });
+            }
+            // Primeira vez que acende: aparece já no lugar, sem vir deslizando do canto da tela
+            if (focoEstavaEscondido) {
+                foco.classList.add('sem-transicao');
+                desenharFoco(alvoAtual);
+                foco.getBoundingClientRect();
+                foco.classList.remove('sem-transicao');
+            } else {
+                desenharFoco(alvoAtual);
+            }
+        }
+
+        // Passo que fica em outra página do painel: guarda onde parou e vai pra lá
+        function precisaMudarDePagina(numero, direcao) {
+            const tela = passos[numero].dataset.tela;
+            if (!tela || tela === location.pathname) return false;
+            try { sessionStorage.setItem(CHAVE_CONTINUAR, JSON.stringify({ chave, passo: numero, direcao: direcao || 0 })); } catch (erro) { return false; }
+            location.href = tela;
+            return true;
+        }
+
+        // podeMudarDePagina = false quando já chegou na página certa (abrir / continuar)
+        function mostrar(numero, direcao, podeMudarDePagina = true) {
+            numero = Math.max(0, Math.min(passos.length - 1, numero));
+            if (janela.open && podeMudarDePagina && precisaMudarDePagina(numero, direcao)) return;
+            atual = numero;
             passos.forEach((passo, i) => {
                 passo.hidden = i !== atual;
                 passo.classList.remove('vem-da-direita', 'vem-da-esquerda');
@@ -100,20 +257,41 @@
             contador.textContent = `${atual + 1} de ${passos.length}`;
             voltar.disabled = atual === 0;
             proximo.textContent = atual === passos.length - 1 ? 'Entendi!' : 'Próximo';
+            apontar(true);
         }
 
-        function abrir() {
-            mostrar(inicial);
+        let quadro = 0;
+        function redesenhar() {
+            if (quadro) return;
+            quadro = requestAnimationFrame(() => {
+                quadro = 0;
+                if (janela.open && alvoAtual) desenharFoco(alvoAtual);
+            });
+        }
+        const aoMudarTamanho = () => { if (janela.open) apontar(true); };
+
+        function abrir(numero, direcao) {
             janela.showModal();
+            mostrar(numero, direcao, false);
             proximo.focus();
+            addEventListener('scroll', redesenhar, { passive: true });
+            addEventListener('resize', aoMudarTamanho);
             // Some a bolinha de "novidade" do botão depois da primeira vez
             try { localStorage.setItem(chaveVista, 'sim'); } catch (erro) {}
             document.querySelectorAll('[data-ajuda-abrir]').forEach(botao => botao.classList.remove('novidade'));
         }
 
+        janela.addEventListener('close', () => {
+            foco.hidden = true;
+            alvoAtual = null;
+            janela.classList.remove('com-alvo', 'no-pe', 'no-topo');
+            removeEventListener('scroll', redesenhar);
+            removeEventListener('resize', aoMudarTamanho);
+        });
+
         document.querySelectorAll('[data-ajuda-abrir]').forEach(botao => {
             botao.hidden = false; // sem JavaScript o botão não funcionaria, então só aparece com ele
-            botao.addEventListener('click', abrir);
+            botao.addEventListener('click', () => abrir(inicial));
             try { if (!localStorage.getItem(chaveVista)) botao.classList.add('novidade'); } catch (erro) {}
         });
 
@@ -127,8 +305,8 @@
         janela.addEventListener('click', (evento) => { if (evento.target === janela) janela.close(); });
         // Setinhas do teclado passam os passos
         janela.addEventListener('keydown', (evento) => {
-            if (evento.key === 'ArrowRight') mostrar(atual + 1, 1);
-            if (evento.key === 'ArrowLeft') mostrar(atual - 1, -1);
+            if (evento.key === 'ArrowRight' && atual < passos.length - 1) mostrar(atual + 1, 1);
+            if (evento.key === 'ArrowLeft' && atual > 0) mostrar(atual - 1, -1);
         });
         // No celular, arrastar o dedo pro lado também passa
         let inicioDoToque = null;
@@ -137,9 +315,24 @@
             if (inicioDoToque === null) return;
             const distancia = evento.changedTouches[0].clientX - inicioDoToque;
             inicioDoToque = null;
-            if (Math.abs(distancia) > 50) mostrar(atual + (distancia < 0 ? 1 : -1), distancia < 0 ? 1 : -1);
+            if (Math.abs(distancia) <= 50) return;
+            const direcao = distancia < 0 ? 1 : -1;
+            const destino = atual + direcao;
+            if (destino >= 0 && destino < passos.length) mostrar(destino, direcao);
         });
 
         mostrar(inicial);
+
+        // Veio de outra página no meio do tutorial: continua de onde parou, quando a tela terminar de montar
+        let continuar = null;
+        try {
+            continuar = JSON.parse(sessionStorage.getItem(CHAVE_CONTINUAR));
+            sessionStorage.removeItem(CHAVE_CONTINUAR);
+        } catch (erro) {}
+        if (continuar && continuar.chave === chave && passos[continuar.passo]) {
+            const seguir = () => abrir(continuar.passo, continuar.direcao);
+            if (document.readyState === 'complete') seguir();
+            else addEventListener('load', seguir, { once: true });
+        }
     })();
 </script>

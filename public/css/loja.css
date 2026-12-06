@@ -683,6 +683,10 @@ form { margin: 0; }
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    /* o .contador do carrinho (o + e −) tem fundo claro; aqui o fundo é o roxo da barra */
+    padding: 0;
+    border: 0;
+    background: none;
 }
 
 .barra-carrinho .contador span {
@@ -1552,6 +1556,40 @@ form { margin: 0; }
 .ajuda-proximo { background: var(--cor-botao); border: none; color: #ffffff; }
 .ajuda-proximo:hover { background: var(--cor-botao-hover); }
 .ajuda-contador { font-size: 13px; color: var(--cor-texto-suave); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Holofote do tutorial: o lugar explicado fica aceso, o resto escurece e a janelinha
+   vai pra baixo (ou pra cima) pra não tampar. Quem escurece é a sombra do .ajuda-foco. */
+.ajuda.com-alvo::backdrop { background: transparent; }
+.ajuda.com-alvo .ajuda-icone { display: none; }
+.ajuda.com-alvo .ajuda-passo { min-height: 0; }
+.ajuda.no-pe { margin-top: auto; margin-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+.ajuda.no-topo { margin-top: calc(12px + env(safe-area-inset-top, 0px)); margin-bottom: auto; }
+.ajuda-foco {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2147483000;
+    pointer-events: none;
+    border-radius: 16px;
+    box-shadow: 0 0 0 3px var(--cor-botao), 0 0 0 200vmax rgba(25, 15, 35, 0.6);
+    transition: transform 300ms var(--ease-saida), width 300ms var(--ease-saida), height 300ms var(--ease-saida);
+}
+.ajuda-foco[hidden] { display: none; }
+.ajuda-foco.sem-transicao { transition: none; }
+.ajuda-foco.fora { width: 0 !important; height: 0 !important; box-shadow: 0 0 0 200vmax rgba(25, 15, 35, 0.6); }
+.ajuda-foco::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    border: 3px solid var(--cor-botao);
+    animation: foco-pulsa 1.6s ease-out infinite;
+}
+.ajuda-foco.fora::after { display: none; }
+@keyframes foco-pulsa {
+    from { opacity: 0.8; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.04); }
+}
 
 /* Troca de página macia (vitrine ⇄ carrinho) nos navegadores que suportam */
 @media (prefers-reduced-motion: no-preference) {

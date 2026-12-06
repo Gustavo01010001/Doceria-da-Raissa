@@ -106,7 +106,9 @@ npm run dev            # mesmo, com nodemon (reinicia sozinho)
   mínimo de pedidos pra não tirar conclusão de acaso. Dia e hora são do horário de Brasília (UTC-3).
 - Ajuda (tutorial): botão "?" na vitrine, no carrinho e no painel (`partials/ajuda.ejs`), janelinha com
   passos (Voltar/Próximo, setas e arrastar o dedo). No painel abre no assunto da tela aberta. Bolinha
-  rosa no botão até abrir a primeira vez. **Mudou um botão de nome? Atualize o texto do tutorial.**
+  rosa no botão até abrir a primeira vez. Cada passo acende o lugar da tela que explica (`alvo`, seletor CSS;
+  a janelinha vai pra cima ou pra baixo pra não tampar). No painel, `tela` faz o Próximo/Voltar trocar de página
+  e continuar lá. **Mudou o nome ou a classe de um botão? Atualize o texto e o `alvo` do passo.**
 - Ícones escolhidos em código fora das telas (dicas da análise, passos da ajuda) estão em
   `ICONES_NO_CODIGO` no `scripts/gerar-icones.js`.
 - Servidor: em produção o Node escuta só em `127.0.0.1` (o Caddy fica na frente). A prévia do link

@@ -354,6 +354,35 @@ input[type="text"], textarea { background-color: var(--card-bg); }
 .ajuda-proximo { background: var(--btn-bg); border: none; color: var(--btn-texto); }
 .ajuda-proximo:hover { background: var(--btn-bg-hover); }
 .ajuda-contador { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Holofote do tutorial: o lugar explicado fica aceso, o resto escurece e a janelinha
+   vai pra baixo (ou pra cima) pra não tampar. Quem escurece é a sombra do .ajuda-foco. */
+.ajuda.com-alvo::backdrop { background: transparent; }
+.ajuda.com-alvo .ajuda-icone { display: none; }
+.ajuda.com-alvo .ajuda-passo { min-height: 0; }
+.ajuda.no-pe { margin-top: auto; margin-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+.ajuda.no-topo { margin-top: calc(12px + env(safe-area-inset-top, 0px)); margin-bottom: auto; }
+.ajuda-foco {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2147483000;
+    pointer-events: none;
+    border-radius: 14px;
+    box-shadow: 0 0 0 3px var(--brand-color), 0 0 0 200vmax rgba(15, 23, 42, 0.6);
+}
+.ajuda-foco[hidden] { display: none; }
+.ajuda-foco.fora { width: 0 !important; height: 0 !important; box-shadow: 0 0 0 200vmax rgba(15, 23, 42, 0.6); }
+.ajuda-foco::after { content: ''; position: absolute; inset: -3px; border-radius: inherit; border: 3px solid var(--brand-color); opacity: 0; }
+.ajuda-foco.fora::after { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    :root:not([data-leve]) .ajuda-foco { transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), width 300ms cubic-bezier(0.2, 0.8, 0.2, 1), height 300ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+    :root:not([data-leve]) .ajuda-foco.sem-transicao { transition: none; }
+    :root:not([data-leve]) .ajuda-foco::after { animation: foco-pulsa 1.6s ease-out infinite; }
+}
+@keyframes foco-pulsa {
+    from { opacity: 0.8; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.04); }
+}
 @media (prefers-reduced-motion: no-preference) {
     :root:not([data-leve]) .ajuda[open] { animation: ajuda-abre 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
     :root:not([data-leve]) .ajuda-passo.vem-da-direita { animation: ajuda-direita 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
